@@ -1,6 +1,13 @@
 import { ImageResponse } from "@vercel/og";
 import { NextRequest } from "next/server";
-import { baseStyle, textStyle, getColorForText, getHighlightStyle, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
+import {
+  textStyle,
+  getColorForText,
+  getHighlightStyle,
+  preventOrphanedWords,
+  enhanceParagraphSpacing,
+  capitalizeI
+} from "@/lib/render/og-style";
 import React from "react";
 
 export const runtime = "edge";
@@ -17,21 +24,22 @@ export async function GET(req: NextRequest) {
   try {
     // Ultra-simple, bulletproof approach
     const colors = getColorForText(rawText);
-    
-    // Clean text - remove any problematic characters
-    const cleanText = rawText.replace(/[^\w\s\n.,'!?-]/g, '');
-    
-    // Split into lines, but handle safely
-    const allLines = cleanText.split('\n').map(line => line.trim()).filter(Boolean);
-    
-    // Always ensure we have content
-    if (allLines.length === 0) {
-      allLines.push("gentle wisdom");
+    const sanitized = rawText
+      .replace(/[^\w\s\n.,'!?-]/g, " ")
+      .trim();
+    const withCaps = capitalizeI(sanitized);
+    const withOrphans = preventOrphanedWords(withCaps);
+    const spacedText = enhanceParagraphSpacing(withOrphans);
+    const lines = spacedText
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean);
+
+    if (lines.length === 0) {
+      lines.push("gentle wisdom");
     }
     
-    // Format text for display
-    const mainLines = allLines.slice(0, -1);
-    const lastLine = allLines[allLines.length - 1] || "";
+    const highlightStyle = getHighlightStyle(colors, spacedText);
 
     return new ImageResponse(
       (
@@ -50,26 +58,28 @@ export async function GET(req: NextRequest) {
         >
           <div
             style={{
+              ...textStyle,
               fontFamily: "serif",
-              fontSize: 48,
-              lineHeight: 1.4,
               textAlign: "left",
               maxWidth: 600,
               fontWeight: "400",
               display: "flex", // CRITICAL: Required for multiple children
-              flexDirection: "column"
+              flexDirection: "column",
+              whiteSpace: "pre-wrap",
+              hyphens: "none",
+              wordBreak: "break-word"
             }}
           >
-            {/* Render each line as a separate div */}
-            {allLines.map((line, index) => (
+            {lines.map((line, index) => (
               <div
                 key={index}
                 style={{
-                  marginBottom: index < allLines.length - 1 ? "16px" : "0",
-                  ...(index === allLines.length - 1 ? {
+                  marginBottom: index < lines.length - 1 ? "16px" : "0",
+                  ...(index === lines.length - 1 ? {
                     fontWeight: "600",
                     fontStyle: "italic",
-                    color: colors.highlight
+                    color: colors.highlight,
+                    ...highlightStyle
                   } : {})
                 }}
               >
