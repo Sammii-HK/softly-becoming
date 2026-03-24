@@ -212,18 +212,18 @@ export default function AdminDashboard() {
                   <span>Daily Newsletter</span>
                   <span className="text-gray-500">7:30 AM UTC</span>
                 </div>
-                <div className="flex justify-between">
+                {/* <div className="flex justify-between">
                   <span>Morning Social Post</span>
                   <span className="text-gray-500">8:00 AM UTC</span>
-                </div>
+                </div> */}
                 <div className="flex justify-between">
-                  <span>Afternoon Social Post</span>
+                  <span>Daily Social Post</span>
                   <span className="text-gray-500">2:00 PM UTC</span>
                 </div>
-                <div className="flex justify-between">
+                {/* <div className="flex justify-between">
                   <span>Evening Social Post</span>
                   <span className="text-gray-500">8:00 PM UTC</span>
-                </div>
+                </div> */}
                 <div className="flex justify-between">
                   <span>Weekly Letters</span>
                   <span className="text-gray-500">Sundays 9:00 AM UTC</span>

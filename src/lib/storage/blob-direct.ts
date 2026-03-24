@@ -34,8 +34,8 @@ export async function generateAndUploadPack(
     console.log(`🎨 Generating "${packId}" directly to Vercel Blob...`);
     
     // Generate quotes
-    const quotes = generateQuotes({ 
-      count: config.count, 
+    const quotes = await generateQuotes({
+      count: config.count,
       seed: config.seed,
       ...(config.theme && { themeBias: { [config.theme]: 2 } })
     });

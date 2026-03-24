@@ -107,3 +107,4 @@ function getPackDownloadUrl(packId: string): string {
   // Return secure download URL for the pack
   return `${process.env.NEXT_PUBLIC_BASE_URL}/api/download/blob/${packId}`;
 }
+

@@ -3,21 +3,104 @@ import { z } from "zod";
 import { Resend } from "resend";
 import { prisma } from "@/lib/database/client";
 
+// ---------------------------------------------------------------------------
+// Rate limiting — in-memory Map keyed by IP
+// Max 3 attempts per IP per hour
+// ---------------------------------------------------------------------------
+
+type RateLimitEntry = { count: number; resetAt: number };
+const rateLimitMap = new Map<string, RateLimitEntry>();
+const RATE_LIMIT_MAX = 3;
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+
+  if (!entry || now >= entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true; // allowed
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false; // blocked
+  }
+
+  entry.count += 1;
+  return true; // allowed
+}
+
+// ---------------------------------------------------------------------------
+// Cloudflare Turnstile verification (optional — only runs if secret is set)
+// ---------------------------------------------------------------------------
+
+async function verifyTurnstile(token: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // Turnstile not configured — skip
+
+  const res = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token }),
+    }
+  );
+
+  if (!res.ok) return false;
+
+  const data = (await res.json()) as { success: boolean };
+  return data.success === true;
+}
+
 export async function POST(req: Request) {
   try {
+    // Rate limiting — extract IP from request headers
+    const ip =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (!checkRateLimit(ip)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     const form = await req.formData();
+
+    // Honeypot check — bots fill hidden fields, humans don't
+    const honeypot = form.get("website");
+    if (honeypot) {
+      // Silently succeed so the bot doesn't know it was blocked
+      return NextResponse.json({ ok: true });
+    }
+
+    // Turnstile verification (if configured)
+    const turnstileToken = (form.get("cf-turnstile-response") as string) || "";
+    if (process.env.TURNSTILE_SECRET_KEY) {
+      const valid = await verifyTurnstile(turnstileToken);
+      if (!valid) {
+        return NextResponse.json(
+          { error: "Human verification failed. Please try again." },
+          { status: 400 }
+        );
+      }
+    }
+
     const schema = z.object({
       email: z.string().email(),
       name: z.string().optional(),
       source: z.string().optional(),
     });
-    
+
     const parse = schema.safeParse({
       email: form.get("email"),
       name: form.get("name") || undefined,
       source: form.get("source") || "web",
     });
-    
+
     if (!parse.success) {
       console.error("Validation failed:", parse.error);
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });

@@ -1,0 +1,21 @@
+# Add this service block to /opt/spellcast/docker/docker-compose.yml
+# (inside the existing `services:` key — do NOT include the `services:` line itself)
+
+  softly-becoming:
+    build:
+      context: /opt/softly-becoming
+      dockerfile: Dockerfile
+    container_name: softly-becoming
+    restart: unless-stopped
+    networks:
+      - default
+    environment:
+      - NODE_ENV=production
+      - PORT=3010
+      # All env vars loaded from .env file — see /opt/softly-becoming/.env
+    env_file:
+      - /opt/softly-becoming/.env
+    volumes:
+      - /root/.openclaw/agents/main/agent:/root/.openclaw/agents/main/agent:ro
+    expose:
+      - "3010"

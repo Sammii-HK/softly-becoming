@@ -29,6 +29,15 @@ export default function InboxPage() {
         </div>
       ) : (
         <form onSubmit={onSubmit} className="grid gap-3">
+          {/* Honeypot — hidden from real users, bots fill it in */}
+          <input
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", opacity: 0 }}
+          />
           <input name="name" placeholder="Your name (optional)" className="border rounded px-3 py-2" />
           <input required type="email" name="email" placeholder="you@example.com" className="border rounded px-3 py-2" />
           <button disabled={pending} className="rounded px-4 py-2 border">

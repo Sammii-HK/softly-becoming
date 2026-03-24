@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     // Generate previews for the next week
     for (let day = 0; day < count; day++) {
       const seed = Date.now() + (day * 86400000); // Different seed per day
-      const quotes = generateQuotes({ count: 20, seed });
+      const quotes = await generateQuotes({ count: 20, seed });
       
       // Find first suitable quote
       let selectedQuote = null;

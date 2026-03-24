@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const { theme, subject, seed, count = 80, hourUTC = 8 } = await req.json().catch(() => ({}));
 
   // 1) Big pool to choose from
-  const pool = generateQuotes({ count, seed: seed ?? Date.now(), recentWindow: 800 });
+  const pool = await generateQuotes({ count, seed: seed ?? Date.now(), recentWindow: 800 });
 
   // 2) Extract candidate keeps: prefer resolves (line3), then strong line1s
   const candidates: string[] = [];
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   if (!keep) return NextResponse.json({ ok: false, error: "no_keep_found" }, { status: 422 });
   if (await wasUsedKeep(keep)) {
     // cheap retry with a different pool
-    const altPool = generateQuotes({ count, seed: (seed ?? Date.now()) + 7 });
+    const altPool = await generateQuotes({ count, seed: (seed ?? Date.now()) + 7 });
     const altCandidates = altPool.flatMap(q => [q.lines[0], q.lines.at(-1) || ""]).map(s => s || "");
     keep = chooseKeepLine(altCandidates) || keep;
   }

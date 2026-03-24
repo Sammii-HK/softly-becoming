@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   })();
 
   for (let w = 0; w < weeks; w++) {
-    const pool = generateQuotes({ count: 100, seed: (seed ?? Date.now()) + w, recentWindow: 1000 });
+    const pool = await generateQuotes({ count: 100, seed: (seed ?? Date.now()) + w, recentWindow: 1000 });
     const candidates: string[] = [];
     for (const q of pool) {
       const g = guardQuote(q.lines);

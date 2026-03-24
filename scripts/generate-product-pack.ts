@@ -48,8 +48,8 @@ async function generateProductPack(config: PackConfig, version?: number): Promis
   mkdirSync(outputDir, { recursive: true });
   
   // Generate quotes
-  const quotes = generateQuotes({ 
-    count: config.count, 
+  const quotes = await generateQuotes({
+    count: config.count,
     seed: config.seed,
     // Add theme bias if specified
     ...(config.theme && { themeBias: { [config.theme]: 2 } })

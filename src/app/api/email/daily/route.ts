@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   if (subs.length === 0) return NextResponse.json({ ok: true, sent: 0 });
 
   // Generate newsletter-optimized quote
-  const quotes = generateQuotes({ count: 20, seed: Date.now() });
+  const quotes = await generateQuotes({ count: 20, seed: Date.now() });
   let selectedQuote = null;
   
   // Find a quote that passes quality guards
