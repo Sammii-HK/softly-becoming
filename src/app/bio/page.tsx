@@ -41,7 +41,11 @@ export default function BioPage() {
       <main className="min-h-screen bg-[#FAF9F7] flex items-center justify-center px-6">
         <div className="max-w-md text-center">
           <div className="bg-white rounded-2xl p-8 shadow-lg">
-            <div className="text-4xl mb-4">🌸</div>
+            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
             <h1 className="text-2xl font-serif mb-4">Welcome to the community!</h1>
             <p className="text-gray-600 mb-6">
               Check your email for a gentle hello from me.
@@ -129,7 +133,7 @@ export default function BioPage() {
 
         {/* UTM tracking for analytics */}
         <div className="mt-6 text-center text-xs text-gray-400">
-          <p>Coming from social media? Thank you for following along! 💜</p>
+          <p>Coming from social media? Thank you for following along.</p>
         </div>
       </div>
     </main>

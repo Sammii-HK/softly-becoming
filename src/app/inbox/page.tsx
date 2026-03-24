@@ -25,7 +25,7 @@ export default function InboxPage() {
       </p>
       {done ? (
         <div className="p-4 rounded bg-green-50 border border-green-200">
-          You're in. Check your email for a hello from me 🌿
+          You're in. Check your email for a hello from me.
         </div>
       ) : (
         <form onSubmit={onSubmit} className="grid gap-3">
