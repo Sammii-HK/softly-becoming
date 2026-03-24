@@ -113,7 +113,7 @@ function createNewsletterTemplate(lines: string[], theme: string, tone: string):
         <div style="margin-bottom: 16px;">
           <a href="https://www.instagram.com/softly.becoming.studio/" style="color: #999; text-decoration: none; margin: 0 8px;">Instagram</a>
           <a href="https://uk.pinterest.com/softlybecomingstudio/" style="color: #999; text-decoration: none; margin: 0 8px;">Pinterest</a>
-          <a href="https://x.com/softly_becoming" style="color: #999; text-decoration: none; margin: 0 8px;">X</a>
+          <a href="https://bsky.app/profile/softlybecoming.bsky.social" style="color: #999; text-decoration: none; margin: 0 8px;">Bluesky</a>
         </div>
         <p style="font-size: 12px; color: #999; margin: 8px 0;">
           Softly Becoming • Supporting gentle transformation

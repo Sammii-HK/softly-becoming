@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Softly Becoming',
     images: [
       {
-        url: '/api/og?text=Softly%20Becoming%0AGentile%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true',
+        url: '/api/og?text=Softly%20Becoming%0AGentle%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true',
         width: 1200,
         height: 630,
         alt: 'Softly Becoming - Gentle wisdom for women rebuilding with intention',
@@ -43,8 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Softly Becoming - Gentle Wisdom for Women",
     description: "Daily gentle reflections and beautiful quote collections for women rebuilding with intention.",
-    images: ['/api/og?text=Softly%20Becoming%0AGentile%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true'],
-    creator: '@softly_becoming',
+    images: ['/api/og?text=Softly%20Becoming%0AGentle%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true'],
   },
   robots: {
     index: true,
@@ -59,8 +58,8 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code', // You'll need to add this from Google Search Console
+  other: {
+    'fediverse:creator': '@softly.becoming.studio@threads.net',
   },
 };
 

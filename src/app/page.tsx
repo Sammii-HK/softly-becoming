@@ -5,12 +5,12 @@ import CachedQuoteImage from './components/CachedQuoteImage';
 export default function Home() {
   // Featured quotes - only 3 to limit server usage
   const featuredQuotes = [
-    "you are becoming\nthe person you needed.\ntrust the slow becoming.",
-    "sometimes i think i should be further along,\nbut then i remember i am becoming.",
-    "you are learning to trust yourself.\nyou don't need anyone's permission."
+    "You are becoming\nthe person you needed.\nTrust the slow becoming.",
+    "Sometimes I think I should be further along,\nbut then I remember I am becoming.",
+    "You are learning to trust yourself.\nYou don't need anyone's permission."
   ];
 
-  // Structured data for SEO
+  // Structured data for SEO - static content only, no user input
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -21,7 +21,8 @@ export default function Home() {
     "sameAs": [
       "https://www.instagram.com/softly.becoming.studio/",
       "https://uk.pinterest.com/softlybecomingstudio/",
-      "https://x.com/softly_becoming"
+      "https://bsky.app/profile/softlybecoming.bsky.social",
+      "https://www.threads.net/@softly.becoming.studio"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
@@ -52,6 +53,7 @@ export default function Home() {
 
   return (
     <>
+      {/* Safe: structuredData is a static object with no user input */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -74,21 +76,21 @@ export default function Home() {
                   Gentle reflections for women rebuilding with intention
                 </p>
                 <p className="text-lg opacity-70 leading-relaxed">
-                  Daily inspiration on social media. Weekly letters for deeper reflection. 
+                  Daily inspiration on social media. Weekly letters for deeper reflection.
                   Beautiful digital quote collections for your own journey.
                 </p>
               </div>
 
               {/* Primary CTA */}
               <div className="space-y-4">
-                <a 
-                  href="/inbox" 
+                <a
+                  href="/inbox"
                   className="inline-block bg-[#3A3A3A] text-[#FAF9F7] px-8 py-4 rounded-lg text-lg font-medium hover:opacity-90 transition-opacity"
                 >
                   Join the Daily Newsletter
                 </a>
                 <p className="text-sm opacity-60">
-                  Free gentle notes each morning • Join women rebuilding with intention
+                  Free gentle notes each morning. Join women rebuilding with intention.
                 </p>
               </div>
             </div>
@@ -140,7 +142,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-serif mb-3">Social Inspiration</h3>
               <p className="opacity-70 mb-4">
-                Follow along on Instagram, Pinterest, and X for daily gentle wisdom.
+                Follow along on Instagram, Threads, and Bluesky for daily gentle wisdom.
               </p>
               <a href="https://www.instagram.com/softly.becoming.studio/" className="text-blue-600 font-medium hover:underline">
                 Follow along →
@@ -173,16 +175,16 @@ export default function Home() {
           <p className="text-xl opacity-80 mb-8 max-w-2xl mx-auto">
             Join thousands of women who start their day with intention, kindness, and gentle wisdom.
           </p>
-          
+
           <div className="bg-white rounded-2xl p-8 shadow-lg max-w-lg mx-auto">
             <div className="mb-6 text-center">
               <h3 className="text-2xl font-serif mb-3">Start Your Gentle Morning Ritual</h3>
               <p className="text-gray-600 leading-relaxed">
-                One thoughtful reflection delivered to your inbox each morning. 
+                One thoughtful reflection delivered to your inbox each morning.
                 Join women around the world who choose to rebuild with intention.
               </p>
             </div>
-            
+
             {/* Value proposition */}
             <div className="mb-6 space-y-2 text-sm text-gray-600">
               <div className="flex items-center gap-3">
@@ -198,16 +200,16 @@ export default function Home() {
                 <span>Unsubscribe anytime with one click</span>
               </div>
             </div>
-            
-            <a 
+
+            <a
               href="/inbox"
               className="block w-full bg-[#3A3A3A] text-[#FAF9F7] py-4 px-6 rounded-lg text-lg font-medium hover:opacity-90 transition-opacity text-center"
             >
               Join Free Newsletter
             </a>
-            
+
             <p className="text-xs text-gray-500 mt-4 text-center">
-              Free forever • No spam • Respectful unsubscribe
+              Free forever. No spam. Respectful unsubscribe.
             </p>
           </div>
         </div>
@@ -224,7 +226,6 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {/* Featured Collections Preview */}
             <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 text-center">
               <h3 className="font-serif text-xl mb-3">Soft Strength</h3>
               <p className="text-gray-600 mb-4">Finding power in gentleness</p>
@@ -245,14 +246,14 @@ export default function Home() {
           </div>
 
           <div className="text-center">
-            <a 
+            <a
               href="/shop"
               className="inline-block bg-purple-400 text-white px-8 py-4 rounded-lg text-lg font-medium hover:bg-purple-500 transition-colors"
             >
               Explore Quote Collections
             </a>
             <p className="text-sm opacity-60 mt-3">
-              Instant download • Personal & commercial licenses • 30+ beautiful color variations
+              Instant download. Personal and commercial licences. 30+ beautiful colour variations.
             </p>
           </div>
         </div>
@@ -261,59 +262,58 @@ export default function Home() {
       {/* Social Connection */}
       <section className="py-16 bg-[#FAF9F7]">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-serif mb-8">Connect & Follow Along</h2>
-          <div className="grid md:grid-cols-4 gap-6">
-            <a 
-              href="https://www.instagram.com/softly.becoming.studio/" 
+          <h2 className="text-3xl font-serif mb-8">Connect and Follow Along</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <a
+              href="https://www.instagram.com/softly.becoming.studio/"
               target="_blank"
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
+              rel="noopener noreferrer"
+              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
+                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
               </div>
               <div className="font-medium mb-1">Instagram</div>
               <div className="text-sm text-gray-600">Daily gentle wisdom</div>
             </a>
-            
-            <a 
-              href="https://uk.pinterest.com/softlybecomingstudio/" 
+
+            <a
+              href="https://www.threads.net/@softly.becoming.studio"
               target="_blank"
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
+              rel="noopener noreferrer"
+              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
-                  <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
-                </svg>
+                <svg className="w-6 h-6 fill-white" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.326-38.092 34.702.528 9.818 5.235 18.283 13.258 23.828 6.784 4.688 15.523 7.009 24.605 6.539 12.007-.621 21.402-5.119 27.922-13.391 4.95-6.282 8.109-14.4 9.538-24.59 5.728 3.456 9.999 8.048 12.491 13.665 4.127 9.307 4.369 24.584-3.415 34.556-6.855 8.782-15.085 12.578-27.454 12.67-13.72-.102-24.107-4.518-30.879-13.131-6.321-8.041-9.602-19.336-9.754-33.563.152-14.227 3.433-25.522 9.754-33.563 6.772-8.613 17.159-13.029 30.879-13.131 13.846.107 24.358 4.586 31.239 13.313l13.669-13.342C153.856 36.405 140.053 30.022 122.652 29.877h-.213c-18.584.158-33.124 6.213-43.249 17.988-9.247 10.763-14.063 25.27-14.32 43.133.257 17.863 5.073 32.37 14.32 43.133 10.125 11.775 24.665 17.83 43.249 17.988h.213c16.203-.137 28.82-5.738 37.498-16.643 8.428-10.59 12.669-24.981 12.601-42.764-.036-9.27-2.07-17.604-6.064-24.78-3.463-6.221-8.378-11.383-14.65-15.344zm-46.45 47.058c-10.078.525-20.556-3.947-21.127-14.592-.396-7.393 5.285-15.654 23.613-16.71 2.078-.12 4.11-.177 6.098-.177 6.261 0 12.101.603 17.382 1.76-1.977 22.597-14.452 29.193-25.966 29.72z"/></svg>
               </div>
-              <div className="font-medium">Pinterest</div>
+              <div className="font-medium mb-1">Threads</div>
+              <div className="text-sm text-gray-600">Join the conversation</div>
             </a>
-            
-            <a 
-              href="https://x.com/softly_becoming" 
+
+            <a
+              href="https://bsky.app/profile/softlybecoming.bsky.social"
               target="_blank"
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
+              rel="noopener noreferrer"
+              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
+                <svg className="w-6 h-6 fill-white" viewBox="0 0 568 501"><path d="M123.121 33.664C188.241 82.553 258.281 181.68 284 234.873c25.719-53.192 95.759-152.32 160.879-201.21C491.866-1.611 568-28.906 568 57.947c0 17.346-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748C507.222 323.8 536.444 388.56 473.333 453.32c-119.86 122.992-172.272-30.859-185.702-70.281-2.462-7.227-3.614-10.608-3.631-7.733-.017-2.875-1.169.506-3.631 7.733-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.986-149.071-65.72 11.185-139.6-7.295-159.875-79.748C10.945 203.659 1 75.291 1 57.946 1-28.906 76.135-1.612 123.121 33.664z"/></svg>
               </div>
-              <div className="font-medium">X</div>
+              <div className="font-medium mb-1">Bluesky</div>
+              <div className="text-sm text-gray-600">Open and honest</div>
             </a>
-            
-            <a 
-              href="https://bsky.app/profile/softlybecoming.bsky.social" 
+
+            <a
+              href="https://uk.pinterest.com/softlybecomingstudio/"
               target="_blank"
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
+              rel="noopener noreferrer"
+              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
-                  <path d="M3.2 3.2c2.8 1.8 7.2 5.8 8.8 8.8 1.6-3 6-7 8.8-8.8-2.8 1.8-7.2 5.8-8.8 8.8-1.6-3-6-7-8.8-8.8zm8.8 8.8c1.6 3 6 7 8.8 8.8-2.8-1.8-7.2-5.8-8.8-8.8-1.6 3-6 7-8.8 8.8 2.8-1.8 7.2-5.8 8.8-8.8z"/>
-                </svg>
+                <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg>
               </div>
-              <div className="font-medium">Bluesky</div>
+              <div className="font-medium mb-1">Pinterest</div>
+              <div className="text-sm text-gray-600">Curated boards</div>
             </a>
           </div>
         </div>
@@ -327,31 +327,23 @@ export default function Home() {
               <h3 className="text-2xl font-serif mb-4">Softly Becoming</h3>
               <p className="opacity-80 mb-4">
                 Supporting women in gentle transformation through daily inspiration and beautiful resources.
-        </p>
-        <div className="flex gap-4">
-                <a href="https://www.instagram.com/softly.becoming.studio/" target="_blank" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Instagram">
-                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                  </svg>
+              </p>
+              <div className="flex gap-4">
+                <a href="https://www.instagram.com/softly.becoming.studio/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Instagram">
+                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
-                <a href="https://uk.pinterest.com/softlybecomingstudio/" target="_blank" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Pinterest">
-                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
-                  </svg>
+                <a href="https://www.threads.net/@softly.becoming.studio" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Threads">
+                  <svg className="w-4 h-4 fill-white" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.326-38.092 34.702.528 9.818 5.235 18.283 13.258 23.828 6.784 4.688 15.523 7.009 24.605 6.539 12.007-.621 21.402-5.119 27.922-13.391 4.95-6.282 8.109-14.4 9.538-24.59 5.728 3.456 9.999 8.048 12.491 13.665 4.127 9.307 4.369 24.584-3.415 34.556-6.855 8.782-15.085 12.578-27.454 12.67-13.72-.102-24.107-4.518-30.879-13.131-6.321-8.041-9.602-19.336-9.754-33.563.152-14.227 3.433-25.522 9.754-33.563 6.772-8.613 17.159-13.029 30.879-13.131 13.846.107 24.358 4.586 31.239 13.313l13.669-13.342C153.856 36.405 140.053 30.022 122.652 29.877h-.213c-18.584.158-33.124 6.213-43.249 17.988-9.247 10.763-14.063 25.27-14.32 43.133.257 17.863 5.073 32.37 14.32 43.133 10.125 11.775 24.665 17.83 43.249 17.988h.213c16.203-.137 28.82-5.738 37.498-16.643 8.428-10.59 12.669-24.981 12.601-42.764-.036-9.27-2.07-17.604-6.064-24.78-3.463-6.221-8.378-11.383-14.65-15.344zm-46.45 47.058c-10.078.525-20.556-3.947-21.127-14.592-.396-7.393 5.285-15.654 23.613-16.71 2.078-.12 4.11-.177 6.098-.177 6.261 0 12.101.603 17.382 1.76-1.977 22.597-14.452 29.193-25.966 29.72z"/></svg>
                 </a>
-                <a href="https://x.com/softly_becoming" target="_blank" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="X (Twitter)">
-                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
+                <a href="https://bsky.app/profile/softlybecoming.bsky.social" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Bluesky">
+                  <svg className="w-4 h-4 fill-white" viewBox="0 0 568 501"><path d="M123.121 33.664C188.241 82.553 258.281 181.68 284 234.873c25.719-53.192 95.759-152.32 160.879-201.21C491.866-1.611 568-28.906 568 57.947c0 17.346-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748C507.222 323.8 536.444 388.56 473.333 453.32c-119.86 122.992-172.272-30.859-185.702-70.281-2.462-7.227-3.614-10.608-3.631-7.733-.017-2.875-1.169.506-3.631 7.733-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.986-149.071-65.72 11.185-139.6-7.295-159.875-79.748C10.945 203.659 1 75.291 1 57.946 1-28.906 76.135-1.612 123.121 33.664z"/></svg>
                 </a>
-                <a href="https://bsky.app/profile/softlybecoming.bsky.social" target="_blank" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Bluesky">
-                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
-                    <path d="M12 2.5c-1.5 3-5.5 7.5-8 9.5 2.5-2 6.5-6.5 8-9.5zm0 0c1.5 3 5.5 7.5 8 9.5-2.5-2-6.5-6.5-8-9.5zm-8 9.5c0 2 1 4 3 5 1 .5 2 .5 3 0-1 .5-2 .5-3 0-2-1-3-3-3-5zm16 0c0 2-1 4-3 5-1 .5-2 .5-3 0 1 .5 2 .5 3 0 2-1 3-3 3-5zm-8 5c-1.5 3-5.5 7.5-8 9.5 2.5-2 6.5-6.5 8-9.5zm0 0c1.5 3 5.5 7.5 8 9.5-2.5-2-6.5-6.5-8-9.5z"/>
-                  </svg>
+                <a href="https://uk.pinterest.com/softlybecomingstudio/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Pinterest">
+                  <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg>
                 </a>
               </div>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-3">Resources</h4>
               <div className="space-y-2 text-sm">
@@ -359,20 +351,20 @@ export default function Home() {
                 <a href="/shop" className="block opacity-80 hover:opacity-100">Digital Products</a>
               </div>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-3">Legal</h4>
               <div className="space-y-2 text-sm">
                 <a href="/terms" className="block opacity-80 hover:opacity-100">Terms of Service</a>
                 <a href="/privacy" className="block opacity-80 hover:opacity-100">Privacy Policy</a>
-                <a href="mailto:hello@softrebuild.com" className="block opacity-80 hover:opacity-100">Contact</a>
+                <a href="mailto:hello@softlybecoming.uk" className="block opacity-80 hover:opacity-100">Contact</a>
               </div>
             </div>
           </div>
-          
+
           <div className="border-t border-gray-600 mt-8 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center text-sm opacity-60">
-              <p>&copy; 2025 Softly Becoming. All rights reserved.</p>
+              <p>&copy; 2026 Softly Becoming. All rights reserved.</p>
               <div className="flex gap-4 mt-4 md:mt-0">
                 <a href="/terms" className="hover:opacity-100 transition-opacity">Terms</a>
                 <a href="/privacy" className="hover:opacity-100 transition-opacity">Privacy</a>
@@ -380,7 +372,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-      </div>
+        </div>
       </footer>
       </main>
     </>
