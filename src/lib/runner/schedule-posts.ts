@@ -15,7 +15,7 @@ export async function schedulePosts(options: SchedulePostsOptions) {
   console.log(`🗓️ Scheduling ${options.count} posts starting from ${options.startDate.toISOString()}`);
   
   // Generate quotes
-  const quotes = generateQuotes({ 
+  const quotes = await generateQuotes({
     count: options.count * 2, // Generate extra to account for filtering
     seed: options.seed ?? Date.now(),
     recentWindow: 1000,
@@ -37,12 +37,13 @@ export async function schedulePosts(options: SchedulePostsOptions) {
     const scheduledDate = new Date(options.startDate);
     scheduledDate.setHours(scheduledDate.getHours() + (scheduledCount * options.intervalHours));
 
-    // Create image URL
+    // Create image URL — use runtime env (NEXT_PUBLIC_ is baked at build time, so fall back)
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://softlybecoming.uk";
     const text = encodeURIComponent(guarded.lines.join("\n"));
-    const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?text=${text}`;
+    const imageUrl = `${baseUrl}/api/og?text=${text}`;
 
-    // Build caption
-    const caption = buildCaption(guarded.lines[0]);
+    // Build caption with theme context
+    const caption = buildCaption(guarded.lines[0], quote.theme, guarded.lines);
 
     try {
       const result = await postToSucculent({

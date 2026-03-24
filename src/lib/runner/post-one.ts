@@ -12,7 +12,7 @@ function hashLines(lines: string[]) {
 
 export async function postOne(opts: { seed?: number; weekday?: number }) {
   // Generate a bigger pool to allow the guard to filter aggressively
-  const pool = generateQuotes({ count: 40, seed: opts.seed, weekday: opts.weekday, recentWindow: 500 });
+  const pool = await generateQuotes({ count: 40, seed: opts.seed, weekday: opts.weekday, recentWindow: 500 });
 
   for (const q of pool) {
     // Guardrails: readability + safety + punctuation
@@ -22,8 +22,9 @@ export async function postOne(opts: { seed?: number; weekday?: number }) {
     const hash = hashLines(guarded.lines);
     if (await hasPosted(hash)) continue;
 
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://softlybecoming.uk";
     const text = encodeURIComponent(guarded.lines.join("\n"));
-    const imageUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?text=${text}`;
+    const imageUrl = `${baseUrl}/api/og?text=${text}`;
 
     const caption = buildCaption(guarded.lines[0], q.theme, guarded.lines);
 

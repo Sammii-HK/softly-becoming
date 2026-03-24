@@ -1,3 +1,4 @@
+import { sendDailyReview } from "@/lib/notifications/pushover";
 import { NextResponse } from "next/server";
 
 // fire-and-forget internal hits
@@ -34,6 +35,41 @@ export async function GET() {
       await hit("/api/letters/autoplan-batch", "POST", { weeks: 4 });
     }
 
+    await sendDailyReview({
+      date: new Date().toISOString(),
+      subscribers: {
+        total: 0,
+        newToday: 0,
+        freeCount: 0,
+        paidCount: 0
+      },
+      emails: {
+        sent: 0,
+        delivered: 0,
+        opened: 0,
+        openRate: 0,
+        clickRate: 0
+      },
+      posts: {
+        scheduled: scheduledPosts.length,
+        posted: 0,
+        engagement: 0
+      },
+      revenue: {
+        today: 0,
+        thisWeek: 0,
+        thisMonth: 0
+      },
+      issues: [],
+      tomorrowsContent: {
+        morning: undefined,
+        afternoon: undefined,
+        evening: undefined,
+        night: undefined,
+        newsletter: undefined
+      }
+    });
+
     return NextResponse.json({ 
       ok: true, 
       scheduledPosts: scheduledPosts.length,
@@ -53,62 +89,55 @@ export async function GET() {
 }
 
 async function schedulePostsWithTimes() {
-  const today = new Date();
-  
-  // Calculate posting times for today
-  const postingTimes = [
-    { 
-      time: new Date(today.setUTCHours(8, 0, 0, 0)), 
-      name: "morning",
-      seed: Date.now() 
-    },
-    { 
-      time: new Date(today.setUTCHours(14, 0, 0, 0)), 
-      name: "afternoon",
-      seed: Date.now() + 1000 
-    },
-    { 
-      time: new Date(today.setUTCHours(20, 0, 0, 0)), 
-      name: "evening",
-      seed: Date.now() + 2000 
-    }
+  const now = new Date();
+
+  // Best US/UK crossover times:
+  // 13:00 UTC = 9am EST / 1pm GMT  (UK lunch, US morning start)
+  // 17:00 UTC = 1pm EST / 5pm GMT  (US lunch, UK evening commute)
+  // 21:00 UTC = 5pm EST / 9pm GMT  (US evening wind-down, UK late)
+  const postingSlots = [
+    { hour: 13, name: "morning-crossover", seed: Date.now() },
+    { hour: 17, name: "afternoon-crossover", seed: Date.now() + 1000 },
+    { hour: 21, name: "evening-crossover", seed: Date.now() + 2000 },
   ];
-  
+
   const scheduledPosts = [];
-  
-  for (const { time, name, seed } of postingTimes) {
+
+  for (const { hour, name, seed } of postingSlots) {
+    const time = new Date(Date.UTC(
+      now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+      hour, 0, 0, 0
+    ));
+
+    // Skip slots that have already passed today
+    if (time <= now) continue;
+
     try {
-      // Use the posts/schedule-batch endpoint to schedule with specific time
       const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/posts/schedule-batch`, {
-        method: 'POST',
-        headers: { 
-          "Content-Type": "application/json", 
-          "X-Internal": process.env.CRON_SHARED_SECRET! 
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Internal": process.env.CRON_SHARED_SECRET!
         },
         body: JSON.stringify({
           count: 1,
           startDate: time.toISOString(),
           seed,
-          intervalHours: 0 // Single post
+          intervalHours: 0,
         })
       });
-      
+
       if (response.ok) {
         const result = await response.json();
-        scheduledPosts.push({
-          name,
-          scheduledFor: time.toISOString(),
-          result
-        });
-        console.log(`✅ Scheduled ${name} post for ${time.toISOString()}`);
+        scheduledPosts.push({ name, scheduledFor: time.toISOString(), result });
+        console.log(`Scheduled ${name} post for ${time.toISOString()}`);
       } else {
-        console.error(`❌ Failed to schedule ${name} post`);
+        console.error(`Failed to schedule ${name} post: ${response.status}`);
       }
-      
     } catch (error) {
       console.error(`Error scheduling ${name} post:`, error);
     }
   }
-  
+
   return scheduledPosts;
 }

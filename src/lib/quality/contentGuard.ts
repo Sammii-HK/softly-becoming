@@ -2,14 +2,26 @@
 
 type GuardResult = { ok: boolean; lines: string[]; reasons: string[] };
 
-const bannedPunctuation = /—|–/g; // no em/en dashes
+const bannedPunctuation = /[—–]/g; // no em/en dashes
 const shouty = /!{2,}/;           // avoid shouting
 const medicalClaims = /\b(diagnosed|cure|clinical|therapy|ptsd|depression|anxiety disorder)\b/i;
 const traumaSpecifics = /\b(assault|abuse|self\-harm|suicide)\b/i;
 
 function normaliseQuotes(lines: string[]): string[] {
-  // strip forbidden punctuation, trim whitespace, enforce terminal periods except "letter" structure lines handled earlier
-  return lines.map(l => l.replace(bannedPunctuation, "-").trim());
+  return lines.map(l =>
+    l
+      // Replace em/en dashes with comma-space (not hyphen)
+      .replace(/\s*[—–]\s*/g, ", ")
+      // Remove spaced hyphens
+      .replace(/ - /g, " ")
+      // Remove ellipsis
+      .replace(/\.{2,}/g, ".")
+      // Fix double commas
+      .replace(/,\s*,/g, ",")
+      // Sentence case
+      .replace(/^[a-z]/, c => c.toUpperCase())
+      .trim()
+  );
 }
 
 function hasVerb(line: string) {
@@ -18,8 +30,11 @@ function hasVerb(line: string) {
 }
 
 function middleNeedsVerb(l2: string) {
-  // if line starts as a noun phrase (one/the/your/quiet/gentle/soft) without a verb
-  return /^(one|two|the|your|quiet|gentle|soft)\b/i.test(l2) && !hasVerb(l2);
+  // Only hydrate very short fragment lines. Don't touch lines that already
+  // form a complete thought (5+ words are almost always fine on their own).
+  if (l2.split(" ").length > 5) return false;
+  // "the" removed — too aggressive, catches normal sentences like "The rebuilding is quiet"
+  return /^(one|two|quiet|gentle|soft)\b/i.test(l2) && !hasVerb(l2);
 }
 
 function hydrateImperative(line: string): string {
