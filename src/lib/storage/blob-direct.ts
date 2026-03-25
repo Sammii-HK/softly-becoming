@@ -178,25 +178,25 @@ async function downloadImageBuffer(url: string): Promise<Buffer | null> {
 
 function createLicenseText(packId: string): string {
   return `
-Digital Quote Pack License
+Digital Quote Pack Licence
 
 Product: ${packId}
 Downloaded: ${new Date().toISOString()}
-Provider: Soft Rebuild (softly-becoming.vercel.app)
+Provider: Softly Becoming (softlybecoming.uk)
 
 COMMERCIAL USE INCLUDED:
-✅ Use for social media posts and stories
-✅ Use for client work and projects
-✅ Use for website and blog graphics  
-✅ Print for physical products and merchandise
-✅ Include in larger digital packages or courses
+- Use for social media posts and stories
+- Use for client work and projects
+- Use for website and blog graphics
+- Print for physical products and merchandise
+- Include in larger digital packages or courses
 
 RESTRICTIONS:
-❌ Cannot resell as standalone quote packs
-❌ Cannot claim as your own original work
-❌ Cannot redistribute the source files
+- Cannot resell as standalone quote packs
+- Cannot claim as your own original work
+- Cannot redistribute the source files
 
-For questions: hello@softrebuild.com
-Thank you for supporting gentle, authentic content! 🌸
+For questions: hello@softlybecoming.uk
+Thank you for supporting gentle, authentic content.
 `;
 }

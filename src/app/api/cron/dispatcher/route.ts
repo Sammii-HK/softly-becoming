@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 
 // fire-and-forget internal hits
 async function hit(path: string, method: "GET"|"POST" = "GET", body?: any) {
-  const url = `${process.env.NEXT_PUBLIC_BASE_URL}${path}`;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://softlybecoming.uk";
+  const url = `${baseUrl}${path}`;
   await fetch(url, {
     method,
     headers: { "Content-Type": "application/json", "X-Internal": process.env.CRON_SHARED_SECRET! },
@@ -30,9 +31,10 @@ export async function GET() {
       await hit("/api/letters/send-due");
     }
     
-    // 4) Monday-only: top up backlog (autoplan-batch)
+    // 4) Monday-only: top up backlog + generate new shop pack
     if (utcDay === 1) {
       await hit("/api/letters/autoplan-batch", "POST", { weeks: 4 });
+      await generateWeeklyPack();
     }
 
     await sendDailyReview({
@@ -70,12 +72,13 @@ export async function GET() {
       }
     });
 
-    return NextResponse.json({ 
-      ok: true, 
+    return NextResponse.json({
+      ok: true,
       scheduledPosts: scheduledPosts.length,
       emailSent: true,
       weeklyLetters: utcDay === 0,
       autoplan: utcDay === 1,
+      weeklyPack: utcDay === 1,
       posts: scheduledPosts
     });
     
@@ -85,6 +88,44 @@ export async function GET() {
       ok: false, 
       error: error instanceof Error ? error.message : "Unknown error" 
     }, { status: 500 });
+  }
+}
+
+// Monday: generate one new quote pack, rotating through themes
+async function generateWeeklyPack() {
+  const themes = [
+    "soft-strength-collection",
+    "rebuilding-journey",
+    "self-trust-quotes",
+    "gentle-boundaries",
+    "morning-affirmations",
+  ];
+
+  // Rotate theme based on ISO week number
+  const now = new Date();
+  const startOfYear = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));
+  const weekNumber = Math.ceil(((now.getTime() - startOfYear.getTime()) / 86400000 + startOfYear.getUTCDay() + 1) / 7);
+  const packName = themes[weekNumber % themes.length];
+
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://softlybecoming.uk";
+    const response = await fetch(`${baseUrl}/api/generate/pack-direct`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${process.env.ADMIN_TOKEN}`,
+      },
+      body: JSON.stringify({ packName }),
+    });
+
+    if (response.ok) {
+      const result = await response.json();
+      console.log(`Weekly pack generated: ${packName}`, result.message);
+    } else {
+      console.error(`Weekly pack generation failed: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Weekly pack generation error:", error);
   }
 }
 
