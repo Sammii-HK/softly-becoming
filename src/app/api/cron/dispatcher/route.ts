@@ -20,7 +20,7 @@ export async function GET() {
   console.log(`🗓️ Daily dispatcher running for ${today.toISOString()}`);
   
   try {
-    // 1) Schedule 3 social posts for different times today using Succulent scheduling
+    // 1) Schedule 3 social posts for different times today via Spellcast
     const scheduledPosts = await schedulePostsWithTimes();
     
     // 2) Send daily email immediately

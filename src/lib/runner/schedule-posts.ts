@@ -1,5 +1,5 @@
 import { generateQuotes } from "@/lib/generator/builder";
-import { postToSucculent } from "@/lib/scheduler/succulent";
+import { postToSpellcast } from "@/lib/scheduler/spellcast";
 import { guardQuote } from "@/lib/quality/contentGuard";
 import { buildCaption } from "@/lib/quality/caption";
 
@@ -46,7 +46,7 @@ export async function schedulePosts(options: SchedulePostsOptions) {
     const caption = buildCaption(guarded.lines[0], quote.theme, guarded.lines);
 
     try {
-      const result = await postToSucculent({
+      const result = await postToSpellcast({
         content: caption,
         imageUrl,
         scheduledDate: scheduledDate.toISOString(),

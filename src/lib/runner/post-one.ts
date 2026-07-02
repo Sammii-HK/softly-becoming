@@ -1,5 +1,5 @@
 import { generateQuotes } from "@/lib/generator/builder";
-import { postToSucculent } from "@/lib/scheduler/succulent";
+import { postToSpellcast } from "@/lib/scheduler/spellcast";
 import { markPosted, hasPosted } from "@/lib/state/store";
 import { createHash } from "node:crypto";
 import { guardQuote } from "@/lib/quality/contentGuard";
@@ -28,14 +28,14 @@ export async function postOne(opts: { seed?: number; weekday?: number }) {
 
     const caption = buildCaption(guarded.lines[0], q.theme, guarded.lines);
 
-    const result = await postToSucculent({ 
-      content: caption, 
+    const result = await postToSpellcast({
+      content: caption,
       imageUrl,
       title: `${q.theme} - ${q.tone} quote`
     });
-    
+
     if (!result.success) {
-      console.error("Failed to post to Succulent Social:", result.error);
+      console.error("Failed to post to Spellcast:", result.error);
       continue; // Try next quote
     }
 

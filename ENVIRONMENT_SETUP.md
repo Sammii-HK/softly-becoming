@@ -55,7 +55,13 @@ In your Stripe Dashboard → Webhooks:
 1. **Create a Resend account** at https://resend.com
 2. **Add your domain** and verify DNS settings
 3. **Generate an API key** and add it as `RESEND_API_KEY`
-4. **Update the email sender** in `src/lib/fulfilment/sendEmail.ts`:
+4. **Set up webhooks** for email analytics:
+   - Go to Resend Dashboard → Webhooks
+   - Add webhook URL: `https://yourdomain.com/api/webhooks/resend`
+   - Select events: `email.delivered`, `email.opened`, `email.clicked`, `email.bounced`, `email.complained`
+   - Copy the signing secret and add it as `RESEND_WEBHOOK_SECRET`
+5. **Configure test email** by adding `TEST_EMAIL` with your email address
+6. **Update the email sender** in `src/lib/fulfilment/sendEmail.ts`:
    ```typescript
    from: 'softly becoming <orders@yourdomain.com>'
    ```

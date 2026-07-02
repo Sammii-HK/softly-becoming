@@ -11,7 +11,7 @@ export async function GET() {
       database: !!process.env.DATABASE_URL,
       resend: !!process.env.RESEND_API_KEY,
       stripe: !!process.env.STRIPE_SECRET_KEY,
-      succulent: !!process.env.AYRSHARE_API_KEY,
+      spellcast: !!process.env.SPELLCAST_API_KEY && !!process.env.SPELLCAST_ACCOUNT_SET_ID,
       blob: !!process.env.BLOB_READ_WRITE_TOKEN,
       adminToken: !!process.env.ADMIN_TOKEN,
       publicAdminToken: !!process.env.NEXT_PUBLIC_ADMIN_TOKEN,

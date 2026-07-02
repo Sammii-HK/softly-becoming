@@ -150,9 +150,9 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <h2 className="text-xl font-serif mb-4">🧪 Testing & Debugging</h2>
             <div className="space-y-3">
-              <a href="/test/succulent" className="block p-3 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
+              <a href="/test/spellcast" className="block p-3 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
                 <div className="font-medium">Social Media Test</div>
-                <div className="text-sm text-gray-600">Test 4-platform posting</div>
+                <div className="text-sm text-gray-600">Test Spellcast posting (X, Instagram, Pinterest, Bluesky)</div>
               </a>
               <a href="/test/email" className="block p-3 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
                 <div className="font-medium">Email Delivery Test</div>
@@ -267,7 +267,7 @@ export default function AdminDashboard() {
             </div>
             <div className="text-center">
               <div className="font-medium text-orange-600">Social</div>
-              <div className="text-gray-600">Succulent API</div>
+              <div className="text-gray-600">Spellcast API</div>
             </div>
           </div>
         </div>
