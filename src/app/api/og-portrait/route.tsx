@@ -1,6 +1,6 @@
 import { ImageResponse } from "@vercel/og";
 import { NextRequest } from "next/server";
-import { getColorForText, getFontPairingForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
+import { getColorForText, getFontPairingForText, getLayoutForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
 import { getOGFonts } from "@/lib/render/fonts";
 import React from "react";
 
@@ -15,6 +15,7 @@ export async function GET(req: NextRequest) {
     let text = capitalizeI(rawText);
     const colors = getColorForText(rawText);
     const fontPairing = getFontPairingForText(rawText);
+    const layout = getLayoutForText(rawText);
 
     // Split text for highlighting
     const lines = text
@@ -38,9 +39,12 @@ export async function GET(req: NextRequest) {
           background: colors.bg,
           color: colors.text,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: 160,
+          alignItems: layout.alignItems,
+          justifyContent: layout.justifyContent,
+          paddingTop: 160 + Math.round(layout.paddingTop * 1.6),
+          paddingBottom: 160 + Math.round(layout.paddingBottom * 1.6),
+          paddingLeft: 160,
+          paddingRight: 160,
           position: "relative"
         }}>
           <div style={{
@@ -50,10 +54,11 @@ export async function GET(req: NextRequest) {
             lineHeight: 1.4,
             letterSpacing: "-0.005em",
             maxWidth: 600,
-            textAlign: "left",
+            textAlign: layout.textAlign,
             fontWeight: "400",
             display: "flex", // CRITICAL: Required for multiple children
-            flexDirection: "column"
+            flexDirection: "column",
+            alignItems: layout.textAlign === "center" ? "center" : "flex-start"
           }}>
             {lines.map((line, index) => (
               <div

@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import {
   textStyle,
   getColorForText,
+  getLayoutForText,
   getHighlightStyle,
   getFontPairingForText,
   preventOrphanedWords,
@@ -23,6 +24,7 @@ export async function GET(req: NextRequest) {
     // Ultra-simple, bulletproof approach
     const colors = getColorForText(rawText);
     const fontPairing = getFontPairingForText(rawText);
+    const layout = getLayoutForText(rawText);
     const sanitized = rawText
       .replace(/[^\w\s\n.,'!?-]/g, " ")
       .trim();
@@ -52,9 +54,12 @@ export async function GET(req: NextRequest) {
             width: 1080,
             height: 1080,
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 120,
+            alignItems: layout.alignItems,
+            justifyContent: layout.justifyContent,
+            paddingTop: 120 + layout.paddingTop,
+            paddingBottom: 120 + layout.paddingBottom,
+            paddingLeft: 120,
+            paddingRight: 120,
             background: colors.bg,
             color: colors.text,
             position: "relative"
@@ -65,11 +70,12 @@ export async function GET(req: NextRequest) {
               ...textStyle,
               fontFamily: fontPairing.body,
               fontStyle: fontPairing.bodyStyle,
-              textAlign: "left",
+              textAlign: layout.textAlign,
               maxWidth: 600,
               fontWeight: "400",
               display: "flex", // CRITICAL: Required for multiple children
               flexDirection: "column",
+              alignItems: layout.textAlign === "center" ? "center" : "flex-start",
               whiteSpace: "pre-wrap",
               hyphens: "none",
               wordBreak: "break-word"
