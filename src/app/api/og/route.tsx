@@ -3,27 +3,28 @@ import { NextRequest } from "next/server";
 import {
   textStyle,
   getColorForText,
+  getLayoutForText,
   getHighlightStyle,
+  getFontPairingForText,
   preventOrphanedWords,
   enhanceParagraphSpacing,
   capitalizeI
 } from "@/lib/render/og-style";
+import { getOGFonts } from "@/lib/render/fonts";
 import React from "react";
 
 export const runtime = "edge";
-
-// Note: Font file not available, using system fonts instead
-// const FONT = fetch(new URL("/public/fonts/PlayfairDisplay-Regular.ttf", import.meta.url))
-//   .then(res => res.arrayBuffer());
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const rawText = searchParams.get("text") ?? "Softly Becoming";
   const showBranding = searchParams.get("branding") === "true";
-  
+
   try {
     // Ultra-simple, bulletproof approach
     const colors = getColorForText(rawText);
+    const fontPairing = getFontPairingForText(rawText);
+    const layout = getLayoutForText(rawText);
     const sanitized = rawText
       .replace(/[^\w\s\n.,'!?-]/g, " ")
       .trim();
@@ -33,24 +34,32 @@ export async function GET(req: NextRequest) {
     const lines = spacedText
       .split('\n')
       .map(line => line.trim())
+      // Strip a leading markdown-bullet-style dash so stray "- " prefixes
+      // (from LLM output or manual text= params) never render as a literal
+      // dash on the image.
+      .map(line => line.replace(/^[-—–]\s+/, ""))
       .filter(Boolean);
 
     if (lines.length === 0) {
       lines.push("gentle wisdom");
     }
-    
+
     const highlightStyle = getHighlightStyle(colors, spacedText);
+    const fonts = await getOGFonts();
 
     return new ImageResponse(
       (
-        <div 
+        <div
           style={{
             width: 1080,
             height: 1080,
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 120,
+            alignItems: layout.alignItems,
+            justifyContent: layout.justifyContent,
+            paddingTop: 120 + layout.paddingTop,
+            paddingBottom: 120 + layout.paddingBottom,
+            paddingLeft: 120,
+            paddingRight: 120,
             background: colors.bg,
             color: colors.text,
             position: "relative"
@@ -59,12 +68,14 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               ...textStyle,
-              fontFamily: "serif",
-              textAlign: "left",
+              fontFamily: fontPairing.body,
+              fontStyle: fontPairing.bodyStyle,
+              textAlign: layout.textAlign,
               maxWidth: 600,
               fontWeight: "400",
               display: "flex", // CRITICAL: Required for multiple children
               flexDirection: "column",
+              alignItems: layout.textAlign === "center" ? "center" : "flex-start",
               whiteSpace: "pre-wrap",
               hyphens: "none",
               wordBreak: "break-word"
@@ -76,8 +87,9 @@ export async function GET(req: NextRequest) {
                 style={{
                   marginBottom: index < lines.length - 1 ? "16px" : "0",
                   ...(index === lines.length - 1 ? {
-                    fontWeight: "600",
-                    fontStyle: "italic",
+                    fontFamily: fontPairing.accent,
+                    fontWeight: fontPairing.accentWeight,
+                    fontStyle: fontPairing.accentStyle,
                     color: colors.highlight,
                     ...highlightStyle
                   } : {})
@@ -87,7 +99,7 @@ export async function GET(req: NextRequest) {
               </div>
             ))}
           </div>
-          
+
           {/* Branding */}
           {showBranding && (
             <div style={{
@@ -96,7 +108,7 @@ export async function GET(req: NextRequest) {
               right: 40,
               fontSize: 16,
               opacity: 0.3,
-              fontFamily: "serif"
+              fontFamily: fontPairing.body
             }}>
               softly becoming
             </div>
@@ -105,7 +117,8 @@ export async function GET(req: NextRequest) {
       ),
       {
         width: 1080,
-        height: 1080
+        height: 1080,
+        fonts
       }
     );
   } catch (error) {

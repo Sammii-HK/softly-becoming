@@ -56,6 +56,51 @@ export function getColorForText(text: string) {
   return AESTHETIC_COLORS[hash % AESTHETIC_COLORS.length];
 }
 
+// Font pairings, one per quote — mirrors getColorForText's deterministic
+// hash-pick pattern so the same quote text always gets the same font, the
+// same way it always gets the same colour palette. Body = the main lines,
+// accent = the highlighted/last line (often set in italic for the serif
+// pairing to create a little visual contrast without changing family).
+export type FontPairing = {
+  id: "garamond" | "manrope";
+  body: "EB Garamond" | "Manrope";
+  bodyStyle: "normal" | "italic";
+  accent: "EB Garamond" | "Manrope";
+  accentStyle: "normal" | "italic";
+  accentWeight: 400 | 700;
+};
+
+const FONT_PAIRINGS: readonly FontPairing[] = [
+  // Serif pairing: EB Garamond body, EB Garamond italic for the accent line.
+  {
+    id: "garamond",
+    body: "EB Garamond",
+    bodyStyle: "normal",
+    accent: "EB Garamond",
+    accentStyle: "italic",
+    accentWeight: 400,
+  },
+  // Sans pairing: Manrope body, Manrope bold for the accent line (no italic
+  // face is bundled for Manrope, so weight carries the emphasis instead).
+  {
+    id: "manrope",
+    body: "Manrope",
+    bodyStyle: "normal",
+    accent: "Manrope",
+    accentStyle: "normal",
+    accentWeight: 700,
+  },
+] as const;
+
+export function getFontPairingForText(text: string): FontPairing {
+  // Offset the hash so font selection doesn't always land in lockstep with
+  // colour selection for the same text (they use the same hash function,
+  // so without an offset every quote landing on an odd colour index would
+  // also always land on the same font index).
+  const hash = hashString(`font:${text}`);
+  return FONT_PAIRINGS[hash % FONT_PAIRINGS.length];
+}
+
 // New function to get highlight color for emphasis
 export function getHighlightStyle(colors: any, text: string) {
   // Find the last line or most important part to highlight
@@ -65,11 +110,16 @@ export function getHighlightStyle(colors: any, text: string) {
   // Simple heuristic: highlight shorter lines (often the punchline)
   const shouldHighlight = lastLine.length < 50 || lines.length > 2;
   
+  // Note: Satori (Vercel OG's renderer) only allows "flex" | "block" | "none" | "-webkit-box"
+  // for the CSS "display" property — "inline-block" throws and crashes the whole render,
+  // which was silently falling back to the hardcoded "gentle wisdom" placeholder text on
+  // every request. Use flex so the highlight box still hugs its content.
   return shouldHighlight ? {
     background: `linear-gradient(120deg, ${colors.highlight}40 0%, ${colors.highlight}20 100%)`,
     padding: "4px 12px",
     borderRadius: "8px",
-    display: "inline-block"
+    display: "flex",
+    alignSelf: "flex-start"
   } : {};
 }
 
@@ -106,6 +156,44 @@ export function enhanceParagraphSpacing(text: string): string {
 export function capitalizeI(text: string): string {
   // Replace standalone "i" with "I" (word boundaries ensure we don't affect words like "in", "it", etc.)
   return text.replace(/\bi\b/g, 'I');
+}
+
+// --- Deterministic-per-quote layout variety ---
+// Same hashing approach as getColorForText: same text always produces the
+// same layout, but different quotes spread across a handful of positions.
+// Used for Instagram grid variety when multiple posts are viewed together.
+// NEVER bottom-anchored — every variant keeps breathing room below the text.
+
+export type LayoutVariant = {
+  /** flexbox justify-content for the outer wrapper (vertical placement) */
+  justifyContent: "center" | "flex-start";
+  /** flexbox align-items for the outer wrapper (horizontal placement) */
+  alignItems: "center" | "flex-start";
+  /** text-align for the text block itself */
+  textAlign: "left" | "center";
+  /** extra top padding (px) layered on top of baseStyle's padding, to push text down from a pure top-anchor */
+  paddingTop: number;
+  /** extra bottom padding (px) to guarantee breathing room and avoid anything reading as bottom-anchored */
+  paddingBottom: number;
+};
+
+// Higher / lower on the canvas, left / more-centered — but always with a
+// generous minimum bottom gutter so nothing ever reads as bottom-anchored.
+const LAYOUT_VARIANTS: readonly LayoutVariant[] = [
+  { justifyContent: "flex-start", alignItems: "flex-start", textAlign: "left", paddingTop: 60, paddingBottom: 260 }, // higher, left
+  { justifyContent: "center", alignItems: "flex-start", textAlign: "left", paddingTop: 0, paddingBottom: 160 }, // middle, left
+  { justifyContent: "flex-start", alignItems: "center", textAlign: "center", paddingTop: 140, paddingBottom: 300 }, // higher, centered
+  { justifyContent: "center", alignItems: "center", textAlign: "center", paddingTop: 0, paddingBottom: 160 }, // middle, centered
+  { justifyContent: "flex-start", alignItems: "flex-start", textAlign: "left", paddingTop: 180, paddingBottom: 200 }, // mid-high, left
+  { justifyContent: "center", alignItems: "flex-start", textAlign: "left", paddingTop: 40, paddingBottom: 220 }, // just-above-middle, left
+] as const;
+
+// Reuse the same hash as colour so a given quote's layout is stable across
+// renders, but decorrelated from colour (offset the hash) so layout and
+// palette don't always move in lockstep.
+export function getLayoutForText(text: string): LayoutVariant {
+  const hash = hashString(`layout:${text}`);
+  return LAYOUT_VARIANTS[hash % LAYOUT_VARIANTS.length];
 }
 
 export const baseStyle = {
