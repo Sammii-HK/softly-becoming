@@ -108,6 +108,44 @@ export function capitalizeI(text: string): string {
   return text.replace(/\bi\b/g, 'I');
 }
 
+// --- Deterministic-per-quote layout variety ---
+// Same hashing approach as getColorForText: same text always produces the
+// same layout, but different quotes spread across a handful of positions.
+// Used for Instagram grid variety when multiple posts are viewed together.
+// NEVER bottom-anchored — every variant keeps breathing room below the text.
+
+export type LayoutVariant = {
+  /** flexbox justify-content for the outer wrapper (vertical placement) */
+  justifyContent: "center" | "flex-start";
+  /** flexbox align-items for the outer wrapper (horizontal placement) */
+  alignItems: "center" | "flex-start";
+  /** text-align for the text block itself */
+  textAlign: "left" | "center";
+  /** extra top padding (px) layered on top of baseStyle's padding, to push text down from a pure top-anchor */
+  paddingTop: number;
+  /** extra bottom padding (px) to guarantee breathing room and avoid anything reading as bottom-anchored */
+  paddingBottom: number;
+};
+
+// Higher / lower on the canvas, left / more-centered — but always with a
+// generous minimum bottom gutter so nothing ever reads as bottom-anchored.
+const LAYOUT_VARIANTS: readonly LayoutVariant[] = [
+  { justifyContent: "flex-start", alignItems: "flex-start", textAlign: "left", paddingTop: 60, paddingBottom: 260 }, // higher, left
+  { justifyContent: "center", alignItems: "flex-start", textAlign: "left", paddingTop: 0, paddingBottom: 160 }, // middle, left
+  { justifyContent: "flex-start", alignItems: "center", textAlign: "center", paddingTop: 140, paddingBottom: 300 }, // higher, centered
+  { justifyContent: "center", alignItems: "center", textAlign: "center", paddingTop: 0, paddingBottom: 160 }, // middle, centered
+  { justifyContent: "flex-start", alignItems: "flex-start", textAlign: "left", paddingTop: 180, paddingBottom: 200 }, // mid-high, left
+  { justifyContent: "center", alignItems: "flex-start", textAlign: "left", paddingTop: 40, paddingBottom: 220 }, // just-above-middle, left
+] as const;
+
+// Reuse the same hash as colour so a given quote's layout is stable across
+// renders, but decorrelated from colour (offset the hash) so layout and
+// palette don't always move in lockstep.
+export function getLayoutForText(text: string): LayoutVariant {
+  const hash = hashString(`layout:${text}`);
+  return LAYOUT_VARIANTS[hash % LAYOUT_VARIANTS.length];
+}
+
 export const baseStyle = {
   width: "1080px",
   height: "1080px",

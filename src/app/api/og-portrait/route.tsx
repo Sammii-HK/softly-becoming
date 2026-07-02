@@ -1,6 +1,6 @@
 import { ImageResponse } from "@vercel/og";
 import { NextRequest } from "next/server";
-import { getColorForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
+import { getColorForText, getLayoutForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
 import React from "react";
 
 export const runtime = "edge";
@@ -17,6 +17,7 @@ export async function GET(req: NextRequest) {
     // Simplified text processing
     let text = capitalizeI(rawText);
     const colors = getColorForText(rawText);
+    const layout = getLayoutForText(rawText);
     
     // Split text for highlighting
     const lines = text.split('\n').map(line => line.trim()).filter(line => line);
@@ -27,26 +28,30 @@ export async function GET(req: NextRequest) {
     return new ImageResponse(
       (
         <div style={{
-          width: 1080, 
-          height: 1920, 
+          width: 1080,
+          height: 1920,
           background: colors.bg,
           color: colors.text,
-          display: "flex", 
-          alignItems: "center", 
-          justifyContent: "center", 
-          padding: 160,
+          display: "flex",
+          alignItems: layout.alignItems,
+          justifyContent: layout.justifyContent,
+          paddingTop: 160 + Math.round(layout.paddingTop * 1.6),
+          paddingBottom: 160 + Math.round(layout.paddingBottom * 1.6),
+          paddingLeft: 160,
+          paddingRight: 160,
           position: "relative"
         }}>
           <div style={{
             fontFamily: "serif",
             fontSize: 52,
-            lineHeight: 1.4, 
+            lineHeight: 1.4,
             letterSpacing: "-0.005em",
             maxWidth: 600,
-            textAlign: "left",
+            textAlign: layout.textAlign,
             fontWeight: "400",
             display: "flex", // CRITICAL: Required for multiple children
-            flexDirection: "column"
+            flexDirection: "column",
+            alignItems: layout.textAlign === "center" ? "center" : "flex-start"
           }}>
             {lines.map((line, index) => (
               <div 
