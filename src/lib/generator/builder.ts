@@ -32,6 +32,11 @@ function hashKey(lines: string[]) {
 function cleanLines(lines: string[]): string[] {
   return lines.map(line =>
     line
+      // Strip a leading markdown-bullet-style dash ("- like this") the LLM
+      // sometimes emits inside JSON array items. Without this, a line like
+      // "- you are learning how to return." would render on the image with
+      // a literal leading dash instead of clean text.
+      .replace(/^\s*[-—–]\s+/, "")
       // Remove em dashes and en dashes entirely (replace with comma or space)
       .replace(/\s*[—–]\s*/g, ", ")
       // Replace spaced hyphens: " - " → " "

@@ -1,46 +1,53 @@
 import { ImageResponse } from "@vercel/og";
 import { NextRequest } from "next/server";
-import { getColorForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
+import { getColorForText, getFontPairingForText, preventOrphanedWords, enhanceParagraphSpacing, capitalizeI } from "@/lib/render/og-style";
+import { getOGFonts } from "@/lib/render/fonts";
 import React from "react";
 
 export const runtime = "edge";
 
-// Note: Font file not available, using system fonts instead
-// const FONT = fetch(new URL("/public/fonts/PlayfairDisplay-Regular.ttf", import.meta.url))
-//   .then(r => r.arrayBuffer());
-
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const rawText = (searchParams.get("text") ?? "Softly Becoming").replace(/\\n/g, "\n");
-  
+
   try {
     // Simplified text processing
     let text = capitalizeI(rawText);
     const colors = getColorForText(rawText);
-    
+    const fontPairing = getFontPairingForText(rawText);
+
     // Split text for highlighting
-    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+    const lines = text
+      .split('\n')
+      .map(line => line.trim())
+      // Strip a leading markdown-bullet-style dash so stray "- " prefixes
+      // never render as a literal dash on the image.
+      .map(line => line.replace(/^[-—–]\s+/, ""))
+      .filter(line => line);
     if (lines.length === 0) {
       lines.push("Softly Becoming");
     }
 
+    const fonts = await getOGFonts();
+
     return new ImageResponse(
       (
         <div style={{
-          width: 1080, 
-          height: 1920, 
+          width: 1080,
+          height: 1920,
           background: colors.bg,
           color: colors.text,
-          display: "flex", 
-          alignItems: "center", 
-          justifyContent: "center", 
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           padding: 160,
           position: "relative"
         }}>
           <div style={{
-            fontFamily: "serif",
+            fontFamily: fontPairing.body,
+            fontStyle: fontPairing.bodyStyle,
             fontSize: 52,
-            lineHeight: 1.4, 
+            lineHeight: 1.4,
             letterSpacing: "-0.005em",
             maxWidth: 600,
             textAlign: "left",
@@ -49,13 +56,14 @@ export async function GET(req: NextRequest) {
             flexDirection: "column"
           }}>
             {lines.map((line, index) => (
-              <div 
+              <div
                 key={index}
                 style={{
                   marginBottom: index < lines.length - 1 ? "16px" : "0",
                   ...(index === lines.length - 1 ? {
-                    fontWeight: "600",
-                    fontStyle: "italic",
+                    fontFamily: fontPairing.accent,
+                    fontWeight: fontPairing.accentWeight,
+                    fontStyle: fontPairing.accentStyle,
                     color: colors.highlight
                   } : {})
                 }}
@@ -66,9 +74,10 @@ export async function GET(req: NextRequest) {
           </div>
         </div>
       ),
-      { 
-        width: 1080, 
-        height: 1920
+      {
+        width: 1080,
+        height: 1920,
+        fonts
       }
     );
   } catch (error) {

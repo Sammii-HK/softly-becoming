@@ -10,6 +10,11 @@ const traumaSpecifics = /\b(assault|abuse|self\-harm|suicide)\b/i;
 function normaliseQuotes(lines: string[]): string[] {
   return lines.map(l =>
     l
+      // Strip a leading markdown-bullet-style dash ("- like this"). Without
+      // this a literal "-" renders at the start of the line on the image
+      // instead of clean text — this is the root cause of the "dashes
+      // instead of spaces" rendering bug.
+      .replace(/^\s*[-—–]\s+/, "")
       // Replace em/en dashes with comma-space (not hyphen)
       .replace(/\s*[—–]\s*/g, ", ")
       // Remove spaced hyphens

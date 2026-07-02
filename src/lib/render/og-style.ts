@@ -56,6 +56,51 @@ export function getColorForText(text: string) {
   return AESTHETIC_COLORS[hash % AESTHETIC_COLORS.length];
 }
 
+// Font pairings, one per quote — mirrors getColorForText's deterministic
+// hash-pick pattern so the same quote text always gets the same font, the
+// same way it always gets the same colour palette. Body = the main lines,
+// accent = the highlighted/last line (often set in italic for the serif
+// pairing to create a little visual contrast without changing family).
+export type FontPairing = {
+  id: "garamond" | "manrope";
+  body: "EB Garamond" | "Manrope";
+  bodyStyle: "normal" | "italic";
+  accent: "EB Garamond" | "Manrope";
+  accentStyle: "normal" | "italic";
+  accentWeight: 400 | 700;
+};
+
+const FONT_PAIRINGS: readonly FontPairing[] = [
+  // Serif pairing: EB Garamond body, EB Garamond italic for the accent line.
+  {
+    id: "garamond",
+    body: "EB Garamond",
+    bodyStyle: "normal",
+    accent: "EB Garamond",
+    accentStyle: "italic",
+    accentWeight: 400,
+  },
+  // Sans pairing: Manrope body, Manrope bold for the accent line (no italic
+  // face is bundled for Manrope, so weight carries the emphasis instead).
+  {
+    id: "manrope",
+    body: "Manrope",
+    bodyStyle: "normal",
+    accent: "Manrope",
+    accentStyle: "normal",
+    accentWeight: 700,
+  },
+] as const;
+
+export function getFontPairingForText(text: string): FontPairing {
+  // Offset the hash so font selection doesn't always land in lockstep with
+  // colour selection for the same text (they use the same hash function,
+  // so without an offset every quote landing on an odd colour index would
+  // also always land on the same font index).
+  const hash = hashString(`font:${text}`);
+  return FONT_PAIRINGS[hash % FONT_PAIRINGS.length];
+}
+
 // New function to get highlight color for emphasis
 export function getHighlightStyle(colors: any, text: string) {
   // Find the last line or most important part to highlight
@@ -65,11 +110,16 @@ export function getHighlightStyle(colors: any, text: string) {
   // Simple heuristic: highlight shorter lines (often the punchline)
   const shouldHighlight = lastLine.length < 50 || lines.length > 2;
   
+  // Note: Satori (Vercel OG's renderer) only allows "flex" | "block" | "none" | "-webkit-box"
+  // for the CSS "display" property — "inline-block" throws and crashes the whole render,
+  // which was silently falling back to the hardcoded "gentle wisdom" placeholder text on
+  // every request. Use flex so the highlight box still hugs its content.
   return shouldHighlight ? {
     background: `linear-gradient(120deg, ${colors.highlight}40 0%, ${colors.highlight}20 100%)`,
     padding: "4px 12px",
     borderRadius: "8px",
-    display: "inline-block"
+    display: "flex",
+    alignSelf: "flex-start"
   } : {};
 }
 
