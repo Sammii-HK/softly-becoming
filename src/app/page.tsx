@@ -44,7 +44,7 @@ export default function Home() {
       {
         "@type": "Offer",
         "name": "Digital Quote Collections",
-        "description": "Beautiful quote graphics for personal and commercial use",
+        "description": "Prompts, affirmations, journals and quote graphics for personal use",
         "price": "29",
         "priceCurrency": "GBP"
       }
@@ -253,7 +253,7 @@ export default function Home() {
               Explore Quote Collections
             </a>
             <p className="text-sm opacity-60 mt-3">
-              Instant download. Personal and commercial licences. 30+ beautiful colour variations.
+              Instant download. Personal use licence included.
             </p>
           </div>
         </div>

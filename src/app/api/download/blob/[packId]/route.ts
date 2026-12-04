@@ -25,7 +25,7 @@ export async function GET(
     // Verify authorization and get license info
     let isAuthorized = false;
     let customerEmail = "";
-    let licenseType = "commercial"; // default
+    let licenseType = "personal"; // the shop sells one licence
 
     if (sessionId) {
       // Verify Stripe session
@@ -35,7 +35,7 @@ export async function GET(
           session.payment_status === "paid") {
         isAuthorized = true;
         customerEmail = session.customer_details?.email || "";
-        licenseType = session.metadata?.license || session.metadata?.tier || "commercial";
+        licenseType = session.metadata?.license || session.metadata?.tier || "personal";
       }
     } else if (token) {
       // Verify secure token
@@ -177,7 +177,7 @@ function createLicenseText(packId: string, licenseType: string, customerEmail: s
     }
   };
 
-  const license = licenseDescriptions[licenseType as keyof typeof licenseDescriptions] || licenseDescriptions.commercial;
+  const license = licenseDescriptions[licenseType as keyof typeof licenseDescriptions] || licenseDescriptions.personal;
 
   return `${license.title}
 

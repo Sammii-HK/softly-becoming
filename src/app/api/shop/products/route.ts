@@ -26,7 +26,7 @@ export async function GET() {
       limit: 300, // Enough for all license tiers
     });
 
-    // Personal is the only price a product must have; commercial and extended are optional (quote packs only).
+    // One licence is sold: personal use. A product needs a personal price to appear.
     const { series: allSeries, products: allProducts } = shapeProducts(
       stripeProducts.data as unknown as StripeLikeProduct[],
       allPrices.data as unknown as StripeLikePrice[],

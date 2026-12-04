@@ -2,13 +2,13 @@
 export interface StripeLikeProduct { id: string; name: string; description: string | null; images: string[]; created: number; metadata: Record<string, string> }
 export interface StripeLikePrice { id: string; product: string | { id: string }; unit_amount: number | null; metadata: Record<string, string> }
 
-export type Tier = "personal" | "commercial" | "extended";
+export type Tier = "personal";
 export interface TierPrice { priceId: string; amount: number; formatted: string }
 export interface ProductPack {
   packId: string; packName: string; series: string; version: string; generatedAt: string;
   totalImages: number; unit: string; description: string; previewImage: string; format: string; theme?: string;
-  /** Personal is always there. Commercial and extended exist only for the quote graphics packs. */
-  prices: { personal: TierPrice; commercial?: TierPrice; extended?: TierPrice };
+  /** Personal use only: the shop sells one licence. */
+  prices: { personal: TierPrice };
 }
 export interface SeriesData { seriesName: string; packs: ProductPack[]; lastUpdated: string }
 
@@ -24,8 +24,6 @@ export function shapeProducts(products: StripeLikeProduct[], prices: StripeLikeP
     const tier = (t: Tier) => mine.find((p) => p.metadata?.licenseType === t);
     const personal = tier("personal");
     if (!personal) continue; // nothing to sell without a personal price
-    const commercial = tier("commercial");
-    const extended = tier("extended");
     const pack: ProductPack = {
       packId: product.metadata.packId, packName: product.name, series: product.metadata.series || "unknown",
       version: product.metadata.version || "1.0",
@@ -34,7 +32,7 @@ export function shapeProducts(products: StripeLikeProduct[], prices: StripeLikeP
       description: product.description || "",
       previewImage: product.images[0] || `/api/og?text=${encodeURIComponent(product.name)}&branding=true`,
       format: product.metadata.format || "both", theme: product.metadata.theme,
-      prices: { personal: money(personal), ...(commercial ? { commercial: money(commercial) } : {}), ...(extended ? { extended: money(extended) } : {}) },
+      prices: { personal: money(personal) },
     };
     all.push(pack);
     bySeries.set(pack.series, [...(bySeries.get(pack.series) ?? []), pack]);

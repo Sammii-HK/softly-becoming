@@ -13,14 +13,14 @@ test("a product with only a personal price is shown; one with none is not", () =
   );
   assert.equal(r.products.length, 1);
   assert.equal(r.products[0].prices.personal.formatted, "£4.99");
-  assert.equal(r.products[0].prices.commercial, undefined);
+  assert.deepEqual(Object.keys(r.products[0].prices), ["personal"]);
   assert.equal(r.products[0].unit, "cards");
 });
 
-test("quote packs keep all three tiers and default the unit to images", () => {
+test("only the personal price is ever shown, even if old commercial prices exist in Stripe", () => {
   const r = shapeProducts([prod("q", { packId: "morning-vol3", totalImages: "30" })], [price("a", "q", "personal", 799), price("b", "q", "commercial", 1299), price("c", "q", "extended", 1999)]);
   assert.equal(r.products[0].unit, "images");
-  assert.equal(r.products[0].prices.extended?.formatted, "£19.99");
+  assert.deepEqual(Object.keys(r.products[0].prices), ["personal"]);
 });
 
 test("store catalogue: ten unique products, one personal price each, all in a known series", () => {
@@ -37,4 +37,12 @@ test("old products are the ones outside the range", () => {
   assert.equal(isOldProduct({ packId: "morning-affirmations-vol3-20251018T174202" }), true);
   assert.equal(isOldProduct({ packId: "sb-affirmation-deck" }), false);
   assert.equal(isOldProduct({}), false);
+});
+
+import { readFileSync } from "node:fs";
+test("the shop and home page no longer offer commercial or extended licences", () => {
+  for (const f of ["src/app/shop/page.tsx", "src/app/shop/layout.tsx", "src/app/shop/components/ProductCard.tsx", "src/app/page.tsx"]) {
+    assert.ok(!/commercial|extended/i.test(readFileSync(f, "utf8")), `${f} still mentions commercial or extended`);
+  }
+  assert.match(readFileSync("src/app/terms/page.tsx", "utf8"), /one licence: personal use/);
 });

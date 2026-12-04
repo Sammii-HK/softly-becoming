@@ -79,7 +79,7 @@ function formatEtsyDescription(description: string): string {
 • High-quality PNG files (300 DPI)
 • Multiple color variations
 • Both square (1080x1080) and portrait (1080x1920) formats
-• Commercial license included
+• Personal use licence included
 • Instant digital download
 
 💖 PERFECT FOR:
