@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
-import opentype from "@shuding/opentype.js";
+import opentype, { type Font } from "@shuding/opentype.js";
 import { ImageResponse } from "@vercel/og";
 import { type Item, text } from "../content/schema";
 
@@ -27,7 +27,7 @@ export const THEMES: Record<string, Theme> = {
 
 const FONT_DIR = join(process.cwd(), "src", "lib", "render", "fonts");
 const read = (f: string) => readFileSync(join(FONT_DIR, f));
-let measureFont: opentype.Font | null = null;
+let measureFont: Font | null = null;
 const font = () => (measureFont ??= opentype.parse(read("EBGaramond-Regular.ttf").buffer.slice(0) as ArrayBuffer));
 const ab = (b: Buffer) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 

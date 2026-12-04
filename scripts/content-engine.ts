@@ -14,8 +14,8 @@ async function main() {
   mkdirSync("out", { recursive: true });
   const corpus = loadCorpus();
   if (cmd === "check") {
-    const hand = corpus.filter((i) => i.source === "hand");
-    const bad = judge(hand, corpus.filter((i) => i.source !== "hand")).filter((j) => j.issues.length);
+    const hand = corpus.filter((i) => i.source !== "legacy");
+    const bad = judge(hand, corpus.filter((i) => i.source === "legacy")).filter((j) => j.issues.length);
     for (const j of bad) console.log(j.item.id, j.issues.join("; "));
     console.log(`${hand.length - bad.length}/${hand.length} pass`);
     process.exit(bad.length ? 1 : 0);
