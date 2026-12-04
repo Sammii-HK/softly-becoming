@@ -4,7 +4,7 @@ import * as lucide from "lucide";
 
 type Node = [string, Record<string, string | number>];
 
-function toPath(tag: string, a: Record<string, string | number>): string | null {
+export function toPath(tag: string, a: Record<string, string | number>): string | null {
   const n = (k: string) => Number(a[k] ?? 0);
   switch (tag) {
     case "path": return String(a.d);
