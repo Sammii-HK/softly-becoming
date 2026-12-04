@@ -19,7 +19,7 @@ const PACK_CONFIGS = [
     count: 15,
     theme: 'rebuilding',
     format: 'both' as const,
-    description: 'Inspiring quotes for women starting over and rebuilding their lives with intention.'
+    description: 'Quotes for anyone starting over, written for gentle beginnings.'
   },
   {
     name: 'self-trust-quotes',

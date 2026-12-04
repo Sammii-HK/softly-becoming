@@ -2,16 +2,16 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Join the Daily Newsletter - Free Gentle Reflections",
-  description: "Start your day with intention. Join thousands of women receiving daily gentle reflections and wisdom for rebuilding with grace. Free forever, unsubscribe anytime.",
-  keywords: ["daily newsletter", "gentle reflections", "women empowerment", "morning inspiration", "free newsletter", "mindful living"],
+  description: "A calm start to the day. One gentle reflection in your inbox each morning. Free, and one click to unsubscribe.",
+  keywords: ["daily newsletter", "gentle reflections", "morning inspiration", "free newsletter", "mindful living"],
   openGraph: {
     title: "Join Softly Becoming - Free Daily Newsletter",
-    description: "Daily gentle reflections delivered to your inbox. Join women rebuilding with intention.",
+    description: "Daily gentle reflections delivered to your inbox. Free.",
     images: ['/api/og?text=Join%20the%20Daily%20Newsletter%0AGentle%20reflections%20every%20morning&branding=true'],
   },
   twitter: {
     title: "Join Softly Becoming - Free Daily Newsletter",
-    description: "Daily gentle reflections delivered to your inbox. Join women rebuilding with intention.",
+    description: "Daily gentle reflections delivered to your inbox. Free.",
     images: ['/api/og?text=Join%20the%20Daily%20Newsletter%0AGentle%20reflections%20every%20morning&branding=true'],
   },
 };

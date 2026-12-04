@@ -10,7 +10,7 @@ export default function TermsPage() {
           </p>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-serif mb-4">Digital Product Licenses</h2>
+            <h2 className="text-2xl font-serif mb-4">Digital Product Licence</h2>
             
             <div className="bg-white p-6 rounded-lg mb-6">
               <h3 className="text-lg font-semibold mb-3">Personal License</h3>
@@ -20,34 +20,13 @@ export default function TermsPage() {
                 <li>Personal website and blog</li>
                 <li>Personal inspiration and motivation</li>
               </ul>
-              <p className="mt-2"><strong>Not Permitted:</strong> Commercial use, client work, resale</p>
+              <p className="mt-2"><strong>Not Permitted:</strong> Commercial use, client work, resale, sharing the files with others</p>
             </div>
 
-            <div className="bg-white p-6 rounded-lg mb-6">
-              <h3 className="text-lg font-semibold mb-3">Commercial License</h3>
-              <p className="mb-2"><strong>Permitted:</strong></p>
-              <ul>
-                <li>Everything in Personal License</li>
-                <li>Business social media and marketing</li>
-                <li>Client work and projects</li>
-                <li>Website monetization</li>
-                <li>Limited print products (up to 5,000 units)</li>
-              </ul>
-              <p className="mt-2"><strong>Not Permitted:</strong> Resale as standalone digital products</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-lg font-semibold mb-3">Extended License</h3>
-              <p className="mb-2"><strong>Permitted:</strong></p>
-              <ul>
-                <li>Everything in Commercial License</li>
-                <li>Unlimited print products</li>
-                <li>Merchandise and physical products</li>
-                <li>Apps and software integration</li>
-                <li>Digital courses and educational materials</li>
-              </ul>
-              <p className="mt-2"><strong>Not Permitted:</strong> Resale as competing quote pack products</p>
-            </div>
+            <p className="text-gray-600">
+              Softly Becoming sells one licence: personal use. Commercial and extended licences are no longer offered.
+              Files may not be resold, shared or redistributed. Orders placed before this change keep the licence they were bought with.
+            </p>
           </section>
 
           <section className="mb-8">

@@ -54,7 +54,7 @@ const ThemeHashtags: Record<string, string[]> = {
 const UniversalHashtags = [
   "#softlybecoming", "#gentlewisdom", "#selfkindness",
   "#quietstrength", "#intentionalliving", "#selfacceptance",
-  "#healingquotes", "#womenrebuilding", "#gentlereminder",
+  "#healingquotes", "#startingagain", "#gentlereminder",
 ];
 
 function pick<T>(arr: T[]): T {

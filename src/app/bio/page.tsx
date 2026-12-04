@@ -70,7 +70,7 @@ export default function BioPage() {
             Softly <span className="text-purple-400">Becoming</span>
           </h1>
           <p className="text-xl text-gray-700 mb-2">
-            Gentle reflections for women rebuilding with intention
+            Reflection for anyone in the middle of becoming
           </p>
         </div>
 
@@ -78,8 +78,7 @@ export default function BioPage() {
           <div className="mb-6">
             <h2 className="text-xl font-serif mb-3">Daily Gentle Notes</h2>
             <p className="text-gray-600 leading-relaxed">
-              One thoughtful reflection each morning. Join women around the world 
-              who choose to rebuild softly.
+              One thoughtful reflection each morning. A calm start to the day, free, in your inbox.
             </p>
           </div>
 

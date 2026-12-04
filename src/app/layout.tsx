@@ -6,11 +6,11 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "Softly Becoming - Gentle Wisdom for Women Rebuilding with Intention",
+    default: "Softly Becoming: Reflection for anyone in the middle of becoming",
     template: "%s | Softly Becoming"
   },
-  description: "Daily gentle reflections, weekly letters, and beautiful quote collections for women rebuilding their lives with intention. Join thousands finding strength in softness.",
-  keywords: ["gentle wisdom", "women rebuilding", "daily inspiration", "self care", "gentle strength", "mindful living", "personal growth", "intentional living", "women empowerment", "gentle transformation"],
+  description: "Prompts, affirmations, journals and daily reflections for anyone in the middle of becoming.",
+  keywords: ["journalling prompts", "affirmations", "printable journal", "reflection", "gentle beginnings", "moon phase journal", "daily reflection", "self reflection prompts", "starting again", "digital downloads"],
   authors: [{ name: "Softly Becoming" }],
   creator: "Softly Becoming",
   publisher: "Softly Becoming",
@@ -24,16 +24,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "Softly Becoming - Gentle Wisdom for Women Rebuilding with Intention",
-    description: "Daily gentle reflections, weekly letters, and beautiful quote collections for women rebuilding their lives with intention.",
+    title: "Softly Becoming: Reflection for anyone in the middle of becoming",
+    description: "Prompts, affirmations, journals and daily reflections for anyone in the middle of becoming.",
     url: 'https://softlybecoming.uk',
     siteName: 'Softly Becoming',
     images: [
       {
-        url: '/api/og?text=Softly%20Becoming%0AGentle%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true',
+        url: '/api/og?text=Softly%20Becoming%0AReflection%20for%20anyone%20in%20the%20middle%20of%20becoming&branding=true',
         width: 1200,
         height: 630,
-        alt: 'Softly Becoming - Gentle wisdom for women rebuilding with intention',
+        alt: 'Softly Becoming - Reflection for anyone in the middle of becoming',
       },
     ],
     locale: 'en_GB',
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Softly Becoming - Gentle Wisdom for Women",
-    description: "Daily gentle reflections and beautiful quote collections for women rebuilding with intention.",
-    images: ['/api/og?text=Softly%20Becoming%0AGentle%20wisdom%20for%20women%20rebuilding%20with%20intention&branding=true'],
+    title: "Softly Becoming: Reflection for anyone in the middle of becoming",
+    description: "Prompts, affirmations, journals and daily reflections for anyone in the middle of becoming.",
+    images: ['/api/og?text=Softly%20Becoming%0AReflection%20for%20anyone%20in%20the%20middle%20of%20becoming&branding=true'],
   },
   robots: {
     index: true,

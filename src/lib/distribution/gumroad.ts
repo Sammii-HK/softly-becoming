@@ -110,7 +110,7 @@ function formatGumroadDescription(description: string): string {
 • Website graphics
 
 ✨ **ABOUT THE CREATOR:**
-Softly Becoming creates gentle, thoughtful designs for women rebuilding their lives with intention. Each quote is carefully crafted to inspire and empower.
+Softly Becoming makes prompts, affirmations and journals for gentle beginnings. Each piece is written to be read slowly and used in your own time.
 
 📱 **INSTANT DOWNLOAD:**
 Files are delivered immediately after purchase. No waiting, no shipping - start using right away!
@@ -121,6 +121,6 @@ Use for client work, social media management, and business projects up to 5,000 
 ❤️ **SATISFACTION GUARANTEED:**
 Not happy? Contact us within 30 days for a full refund.
 
-#QuoteGraphics #SocialMediaTemplates #InstagramGraphics #DigitalDownload #WomenEmpowerment #InspirationQuotes`;
+#QuoteGraphics #SocialMediaTemplates #InstagramGraphics #DigitalDownload #StartingAgain #InspirationQuotes`;
 }
 
