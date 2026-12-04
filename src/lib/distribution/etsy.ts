@@ -79,7 +79,7 @@ function formatEtsyDescription(description: string): string {
 • High-quality PNG files (300 DPI)
 • Multiple color variations
 • Both square (1080x1080) and portrait (1080x1920) formats
-• Commercial license included
+• Personal use licence included
 • Instant digital download
 
 💖 PERFECT FOR:
@@ -91,11 +91,11 @@ function formatEtsyDescription(description: string): string {
 • Personal inspiration
 
 ✨ ABOUT SOFTLY BECOMING:
-Supporting women in gentle transformation through beautiful, thoughtful design.
+Prompts, affirmations and journals for gentle beginnings.
 
 📧 Questions? Message us anytime - we're here to help!
 
-#quotegraphics #digitaldownload #instagramtemplates #socialmediagraphics #womenempowerment`;
+#quotegraphics #digitaldownload #instagramtemplates #socialmediagraphics #startingagain`;
 }
 
 async function uploadEtsyImages(listingId: number, imageUrls: string[]) {

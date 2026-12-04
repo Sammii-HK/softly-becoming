@@ -10,14 +10,13 @@ interface ProductPack {
   version: string;
   generatedAt: string;
   totalImages: number;
+  unit?: string;
   description: string;
   previewImage: string;
   format: string;
   theme?: string;
   prices?: {
     personal: { priceId: string; amount: number; formatted: string };
-    commercial: { priceId: string; amount: number; formatted: string };
-    extended: { priceId: string; amount: number; formatted: string };
   };
 }
 
@@ -88,13 +87,13 @@ export default function DynamicShopPage() {
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 py-16 text-center">
           <h1 className="text-5xl font-serif mb-6">
-            Beautiful Quote <span className="text-purple-400">Collections</span>
+            Prompts, journals <span className="text-purple-400">and cards</span>
           </h1>
           <p className="text-xl opacity-80 mb-4">
-            Professional quote graphics ready for your social media, website, or personal inspiration
+            Printable journals, affirmation cards, prompt packs, digital journals for your tablet, wallpapers and quote graphics, for gentle beginnings
           </p>
           <p className="text-lg opacity-60">
-            Instant download. Personal and commercial licences. Multiple formats included.
+            Instant download. Personal use licence included.
           </p>
         </div>
       </section>
@@ -190,9 +189,9 @@ export default function DynamicShopPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
               </div>
-              <h3 className="font-semibold mb-2">Flexible Licensing</h3>
+              <h3 className="font-semibold mb-2">For your own use</h3>
               <p className="text-gray-600 text-sm">
-                Choose from personal, commercial, or extended licenses. Perfect for any use case.
+                Every download includes a personal use licence: print it, use it, keep it for yourself.
               </p>
             </div>
           </div>
@@ -204,7 +203,7 @@ export default function DynamicShopPage() {
         <div className="max-w-4xl mx-auto px-6 py-16 text-center">
           <h2 className="text-3xl font-serif mb-4">Get Free Daily Inspiration</h2>
           <p className="text-xl opacity-80 mb-8">
-            Join thousands receiving gentle reflections every morning
+            Gentle reflections in your inbox every morning, free
           </p>
           <a 
             href="/inbox" 
