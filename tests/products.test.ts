@@ -48,3 +48,35 @@ test("daily pad: a cover and one page per day, questions rotate", async () => {
   assert.equal(await pages(await renderDailyPad(qs, 31)), 32);
   assert.equal(await pages(await renderDailyPad(qs, 7)), 8);
 });
+
+import { renderGoodNotesJournal, SECTIONS } from "../src/lib/products/digital";
+import { iconNames } from "../src/lib/products/icons";
+import { PDFArray, PDFDict, PDFName, PDFRef } from "pdf-lib";
+
+const promptsBy = (th: string) => items.filter((i) => i.format === "prompt" && i.theme === th);
+
+test("GoodNotes journal: 84 pages, every page has working tab links", async () => {
+  const bytes = await renderGoodNotesJournal(items.filter((i) => i.format === "question"), { rebuilding: promptsBy("rebuilding"), self_trust: promptsBy("self_trust"), letting_go: promptsBy("letting_go") });
+  const doc = await PDFDocument.load(bytes);
+  assert.equal(doc.getPageCount(), 1 + 1 + 31 + 36 + 1 + 4 + 10);
+  const refs = new Set(doc.getPages().map((p) => p.ref.tag));
+  let links = 0;
+  doc.getPages().forEach((page, i) => {
+    const annots = page.node.Annots();
+    if (i === 0) { assert.equal(annots?.size(), 1, "cover is one big link to Home"); }
+    else assert.ok((annots?.size() ?? 0) >= SECTIONS.length, `page ${i + 1} has the tab bar links`);
+    for (let k = 0; k < (annots?.size() ?? 0); k++) {
+      const a = annots!.lookup(k, PDFDict);
+      const dest = a.lookup(PDFName.of("Dest"), PDFArray);
+      const target = dest.get(0) as PDFRef;
+      assert.ok(refs.has(target.tag), `page ${i + 1} link ${k} points at a real page`);
+      links++;
+    }
+  });
+  assert.ok(links > 84 * 5);
+});
+
+test("Lucide icons used by the products exist", () => {
+  const have = new Set(iconNames());
+  for (const n of ["House", "Sunrise", "NotebookPen", "ListChecks", "Heart", "Pencil", "Moon", "Leaf"]) assert.ok(have.has(n), n);
+});

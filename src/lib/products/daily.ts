@@ -1,27 +1,17 @@
 import { type PDFPage } from "pdf-lib";
 import { type Item, text } from "../content/schema";
 import { centreText, mm, newKit, palette, wrap, type Kit } from "./kit";
-import { degrees, rgb } from "pdf-lib";
+import { rgb } from "pdf-lib";
+import { drawIcon } from "./icons";
 
 const W = mm(148); // A5 portrait
 const H = mm(210);
 const M = 40;
 
-function sun(p: PDFPage, cx: number, cy: number, color: ReturnType<typeof palette>["accent"]) {
-  p.drawSvgPath("M -11 0 A 11 11 0 0 1 11 0", { x: cx, y: cy, borderColor: color, borderWidth: 1.1 });
-  p.drawLine({ start: { x: cx - 16, y: cy }, end: { x: cx + 16, y: cy }, thickness: 1.1, color });
-  for (const [dx, dy] of [[0, 17], [-12, 12], [12, 12], [-17, 5], [17, 5]]) {
-    p.drawLine({ start: { x: cx + dx * 0.75, y: cy + dy * 0.75 + 4 }, end: { x: cx + dx, y: cy + dy + 2 }, thickness: 1, color });
-  }
-}
-function crescent(p: PDFPage, cx: number, cy: number, color: ReturnType<typeof palette>["accent"], bg: ReturnType<typeof palette>["bg"]) {
-  p.drawCircle({ x: cx, y: cy, size: 9, color });
-  p.drawCircle({ x: cx + 5, y: cy + 2.5, size: 8, color: bg });
-}
-function leaf(p: PDFPage, cx: number, cy: number, color: ReturnType<typeof palette>["accent"]) {
-  p.drawEllipse({ x: cx + 1, y: cy + 1, xScale: 5, yScale: 11, rotate: degrees(-40), borderColor: color, borderWidth: 1.1, opacity: 0 });
-  p.drawLine({ start: { x: cx - 8, y: cy - 9 }, end: { x: cx + 6, y: cy + 8 }, thickness: 0.9, color });
-}
+type Pal = ReturnType<typeof palette>;
+const sun = (p: PDFPage, cx: number, cy: number, c: Pal["accent"]) => drawIcon(p, "Sunrise", cx, cy, 22, c);
+const crescent = (p: PDFPage, cx: number, cy: number, c: Pal["accent"], _bg?: Pal["bg"]) => { void _bg; drawIcon(p, "Moon", cx, cy, 20, c); };
+const leaf = (p: PDFPage, cx: number, cy: number, c: Pal["accent"]) => drawIcon(p, "Leaf", cx, cy, 20, c);
 
 function section(kit: Kit, p: PDFPage, title: string, y: number, icon: (x: number, y: number) => void, ink: ReturnType<typeof palette>["ink"], rule: ReturnType<typeof palette>["accent"]) {
   icon(M + 12, y + 4);
@@ -46,7 +36,7 @@ export async function renderDailyPad(questions: Item[], days = 31, title = "Gent
 
   let p = kit.pdf.addPage([W, H]);
   p.drawRectangle({ x: 0, y: 0, width: W, height: H, color: pal.bg });
-  crescent(p, W / 2, H - 150, pal.accent, pal.bg);
+  drawIcon(p, "Moon", W / 2, H - 150, 44, pal.accent, 1.4);
   centreText(p, "Softly Becoming", H / 2 + 10, kit.serif, 28, pal.ink);
   centreText(p, "Gentle daily reflection", H / 2 - 14, kit.serifIt, 13, pal.accent);
   centreText(p, `${days} undated pages`, H / 2 - 34, kit.sans, 9, pal.accent);

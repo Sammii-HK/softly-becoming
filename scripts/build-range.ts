@@ -10,7 +10,9 @@ import { renderAffirmationDeck } from "../src/lib/products/deck";
 import { renderPromptPack } from "../src/lib/products/promptpack";
 import { renderTracker } from "../src/lib/products/tracker";
 import { renderDailyPad } from "../src/lib/products/daily";
+import { renderGoodNotesJournal } from "../src/lib/products/digital";
 import { renderWallpaper } from "../src/lib/products/wallpaper";
+import { renderSticker } from "../src/lib/products/stickers";
 
 const OUT = join("out", "range");
 const save = (name: string, bytes: Uint8Array | Buffer) => { writeFileSync(join(OUT, name), bytes); console.log(`${name} (${(bytes.length / 1024).toFixed(0)} KB)`); };
@@ -41,6 +43,7 @@ async function main() {
     save(`${p.key.replace("_", "-")}-prompt-pack.pdf`, await renderPromptPack(packItems[p.key], { title: p.title, subtitle: p.subtitle, theme: p.theme, intro: INTRO }));
   }
   save("30-day-small-wins-tracker.pdf", await renderTracker());
+  save("gentle-digital-journal-goodnotes.pdf", await renderGoodNotesJournal(all.filter((i) => i.format === "question"), { rebuilding: packItems.rebuilding, self_trust: packItems.self_trust, letting_go: packItems.letting_go }));
   save("gentle-daily-reflection-pad.pdf", await renderDailyPad(all.filter((i) => i.format === "question")));
 
   // Free sampler: six prompts (two from each pack) and a sheet of eight cards, merged into one PDF.
@@ -60,5 +63,11 @@ async function main() {
     const png = await renderWallpaper(words[i].lines.join(" "), themes[i % themes.length]);
     save(join("wallpapers", `${String(i + 1).padStart(2, "0")}-${themes[i % themes.length]}.png`), png);
   }
+
+  // Word stickers for GoodNotes: short lines only, transparent PNGs, one colour each in rotation.
+  const short = all.filter((i) => (i.format === "affirmation" || i.format === "quote") && i.lines.join(" ").split(/\s+/).length <= 9).slice(0, 24);
+  const stickerThemes = ["blush", "lavender", "teal", "periwinkle", "mauve", "cream"];
+  mkdirSync(join(OUT, "stickers"), { recursive: true });
+  for (let i = 0; i < short.length; i++) save(join("stickers", `${String(i + 1).padStart(2, "0")}-${stickerThemes[i % stickerThemes.length]}.png`), await renderSticker(short[i].lines.join(" "), stickerThemes[i % stickerThemes.length]));
 }
 main().catch((e) => { console.error(e); process.exit(1); });
