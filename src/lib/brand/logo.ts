@@ -3,61 +3,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import opentype, { type Font } from "@shuding/opentype.js";
 
-export interface LogoTheme { bg: string; ink: string; accent: string; moon: string; blush: string }
-export const LOGO_THEMES: Record<string, LogoTheme> = {
-  cream: { bg: "#faf7f0", ink: "#3d2f5c", accent: "#8f6fd1", moon: "#c9b3e8", blush: "#f2a6c3" },
-  lavender: { bg: "#efe8fb", ink: "#3d2f5c", accent: "#7d5fc4", moon: "#ffffff", blush: "#f2a6c3" },
-  teal: { bg: "#dff3f2", ink: "#1f4a4f", accent: "#2a9d9a", moon: "#ffffff", blush: "#f4b6c8" },
-  plum: { bg: "#2b2233", ink: "#f3ece0", accent: "#c9b3e8", moon: "#e9ddf7", blush: "#e58bb0" },
-};
-
+import { LOGO_THEMES, MARKS, crescentPath, markInner, type LogoTheme, type MarkKind } from "./mark";
+export { LOGO_THEMES, MARKS, crescentPath, markInner, type LogoTheme, type MarkKind };
 const f = (n: number) => +n.toFixed(2);
-
-/** Crescent: the part of circle A (centre c1, radius R) not covered by circle B (centre c2, radius r). */
-export function crescentPath(c1: [number, number], R: number, c2: [number, number], r: number): string {
-  const dx = c2[0] - c1[0], dy = c2[1] - c1[1];
-  const d = Math.hypot(dx, dy);
-  const a = (R * R - r * r + d * d) / (2 * d);
-  const h = Math.sqrt(Math.max(0, R * R - a * a));
-  const ux = dx / d, uy = dy / d;
-  const mx = c1[0] + a * ux, my = c1[1] + a * uy;
-  const p1: [number, number] = [mx + h * uy, my - h * ux];
-  const p2: [number, number] = [mx - h * uy, my + h * ux];
-  // Long way round the outer circle from p1 to p2 (away from B), then back along B's edge.
-  return `M ${f(p1[0])} ${f(p1[1])} A ${R} ${R} 0 1 0 ${f(p2[0])} ${f(p2[1])} A ${r} ${r} 0 0 1 ${f(p1[0])} ${f(p1[1])} Z`;
-}
-
-const sparkle = (x: number, y: number, s: number) =>
-  `M ${x} ${y - s} C ${x + s * 0.15} ${y - s * 0.15} ${x + s * 0.15} ${y - s * 0.15} ${x + s} ${y} C ${x + s * 0.15} ${y + s * 0.15} ${x + s * 0.15} ${y + s * 0.15} ${x} ${y + s} C ${x - s * 0.15} ${y + s * 0.15} ${x - s * 0.15} ${y + s * 0.15} ${x - s} ${y} C ${x - s * 0.15} ${y - s * 0.15} ${x - s * 0.15} ${y - s * 0.15} ${x} ${y - s} Z`;
-
-export type MarkKind = "sleepy" | "sprout" | "stars";
-export const MARKS: MarkKind[] = ["sleepy", "sprout", "stars"];
-
-/** The mark in a 200 x 200 box. */
-export function markInner(kind: MarkKind, t: LogoTheme): string {
-  const moon = crescentPath([100, 100], 74, [134, 86], 60);
-  const body = `<path d="${moon}" fill="${t.moon}" stroke="${t.accent}" stroke-width="5" stroke-linejoin="round"/>`;
-  if (kind === "sleepy") {
-    return `${body}
-<path d="M 46 98 Q 54 108 62 98" fill="none" stroke="${t.ink}" stroke-width="4.5" stroke-linecap="round"/>
-<ellipse cx="46" cy="116" rx="8" ry="5.5" fill="${t.blush}" opacity="0.9"/>
-<path d="M 52 124 Q 57 130 62 124" fill="none" stroke="${t.ink}" stroke-width="3.5" stroke-linecap="round"/>
-<path d="${sparkle(158, 52, 9)}" fill="${t.accent}"/>
-<circle cx="170" cy="86" r="3.2" fill="${t.accent}"/>`;
-  }
-  if (kind === "sprout") {
-    return `${body}
-<path d="M 134 146 C 134 136 134 126 134 114" fill="none" stroke="${t.accent}" stroke-width="5" stroke-linecap="round"/>
-<path d="M 134 118 C 124 116 116 108 116 96 C 128 96 136 104 134 118 Z" fill="${t.blush}" stroke="${t.accent}" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M 135 126 C 146 126 154 118 154 106 C 142 106 134 114 135 126 Z" fill="${t.blush}" stroke="${t.accent}" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="${sparkle(170, 52, 9)}" fill="${t.accent}"/>
-<circle cx="52" cy="104" r="0" fill="none"/>`;
-  }
-  return `${body}
-<path d="${sparkle(152, 62, 13)}" fill="${t.accent}"/>
-<path d="${sparkle(176, 108, 8)}" fill="${t.blush}"/>
-<path d="${sparkle(150, 128, 7)}" fill="${t.accent}" opacity="0.8"/>`;
-}
 
 let font: Font | null = null;
 function loadFont() {
@@ -97,4 +45,49 @@ export function logoSvg(kind: MarkKind, layout: Layout, t: LogoTheme, withBg = t
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} 340" width="${Math.round(W * 3.5)}" height="1190">${bg(W, 340)}
 <g transform="translate(${f((W - 200) / 2)} 20)">${markInner(kind, t)}</g>
 <g transform="translate(${f((W - wm.width) / 2)} 300)"><path d="${wm.d}" fill="${t.ink}"/></g></svg>`;
+}
+
+const sparkleD = (x: number, y: number, s: number) =>
+  `M ${f(x)} ${f(y - s)} C ${f(x + s * 0.15)} ${f(y - s * 0.15)} ${f(x + s * 0.15)} ${f(y - s * 0.15)} ${f(x + s)} ${f(y)} C ${f(x + s * 0.15)} ${f(y + s * 0.15)} ${f(x + s * 0.15)} ${f(y + s * 0.15)} ${f(x)} ${f(y + s)} C ${f(x - s * 0.15)} ${f(y + s * 0.15)} ${f(x - s * 0.15)} ${f(y + s * 0.15)} ${f(x - s)} ${f(y)} C ${f(x - s * 0.15)} ${f(y - s * 0.15)} ${f(x - s * 0.15)} ${f(y - s * 0.15)} ${f(x)} ${f(y - s)} Z`;
+
+/** Word-only logo: "Softly Becoming" in outlines, the dot of the i in Becoming is a sparkle, and a small sparkle floats at the end. */
+export function wordmarkSvg(layout: "one" | "two", t: LogoTheme, withBg = true): string {
+  const size = 120;
+  const ft = loadFont() as unknown as { getAdvanceWidth(t: string, s: number): number };
+  const pad = 70;
+  const piece = (text: string, x: number, base: number) => {
+    // Becoming is written with a dotless i; the sparkle takes the dot's place.
+    const w = textPath(text, x, base, size);
+    let dot = "";
+    const at = text.indexOf("ı");
+    if (at >= 0) {
+      // Centre of the dotless i stem: right edge of the text up to and including it, minus half the glyph width.
+      type BB = { getBoundingBox(): { x1: number; x2: number } };
+      const bb = (str: string) => (ft as unknown as { getPath(t: string, x: number, y: number, s: number): BB }).getPath(str, 0, 0, size).getBoundingBox();
+      const upto = bb(text.slice(0, at + 1));
+      const glyph = bb("\u0131");
+      const cx = x + upto.x2 - (glyph.x2 - glyph.x1) / 2;
+      dot = `<path d="${sparkleD(cx, base - size * 0.53, size * 0.115)}" fill="${t.accent}"/>`;
+    }
+    return { svg: `<path d="${w.d}" fill="${t.ink}"/>${dot}`, width: w.width };
+  };
+  if (layout === "one") {
+    const soft = piece("Softly ", pad, pad + size * 0.8);
+    const becoming = piece("Becomıng", pad + soft.width, pad + size * 0.8);
+    const W = pad + soft.width + becoming.width + pad + size * 0.25;
+    const H = pad * 2 + size * 1.1;
+    const end = `<path d="${sparkleD(pad + soft.width + becoming.width + size * 0.17, pad + size * 0.12, size * 0.1)}" fill="${t.blush}"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} ${f(H)}">${withBg ? `<rect width="${f(W)}" height="${f(H)}" fill="${t.bg}"/>` : ""}${soft.svg}${becoming.svg}${end}</svg>`;
+  }
+  const a = piece("Softly", 0, 0);
+  const b = piece("Becomıng", 0, 0);
+  const wA = ft.getAdvanceWidth("Softly", size);
+  const wB = ft.getAdvanceWidth("Becomıng", size);
+  const W = Math.max(wA, wB) + pad * 2 + size * 0.25;
+  const H = pad * 2 + size * 2.1;
+  const l1 = piece("Softly", (W - wA) / 2, pad + size * 0.8);
+  const l2 = piece("Becomıng", (W - wB) / 2, pad + size * 1.9);
+  void a; void b;
+  const end = `<path d="${sparkleD((W + wB) / 2 + size * 0.17, pad + size * 1.12, size * 0.1)}" fill="${t.blush}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} ${f(H)}">${withBg ? `<rect width="${f(W)}" height="${f(H)}" fill="${t.bg}"/>` : ""}${l1.svg}${l2.svg}${end}</svg>`;
 }
