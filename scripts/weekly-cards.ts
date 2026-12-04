@@ -6,7 +6,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { buildPrompt, generateWithClaude, judge, loadCorpus, shortlist } from "../src/lib/content/pipeline";
+import { bankable, buildPrompt, generateWithClaude, judge, loadCorpus, shortlist } from "../src/lib/content/pipeline";
+import { nearDuplicate } from "../src/lib/content/dedupe";
 import { text, type Format, type Item } from "../src/lib/content/schema";
 import { renderTypedCard } from "../src/lib/video/typed-card";
 import { formatsFor, planWeek, topicFor } from "../src/lib/video/week";
@@ -26,6 +27,7 @@ async function main() {
   const counterFile = join(STATE, "counter.json");
   const usedFile = join(STATE, "used.json");
   const poolFile = join(STATE, "pool.json");
+  const reserveFile = join(STATE, "reserve.json");
   const counter = readJson(counterFile, { n: 0 }).n;
   const raw = readJson<(string | { text: string; date: string })[]>(usedFile, []);
   const used = raw.map((u) => (typeof u === "string" ? { text: u, date: "2000-01-01" } : u)); // old entries without a date count as old
@@ -35,6 +37,7 @@ async function main() {
   const older = used.filter((u) => u.date < since).map((u) => u.text);
   const usedTexts = used.map((u) => u.text);
   let pool = readJson<Item[]>(poolFile, []);
+  let reserve = readJson<Item[]>(reserveFile, []); // good lines that were too close to a recent one: kept, never thrown away
   const base = loadCorpus();
   const legacy = base.filter((i) => i.source === "legacy");
   const unusedSeed = base.filter((i) => i.source !== "legacy");
@@ -51,15 +54,19 @@ async function main() {
       try {
         const known = [...legacy, ...unusedSeed, ...pool];
         const cand = (await generateWithClaude(buildPrompt(fmt, n * 5, topicFor(counter), known, recent), fmt)).map((i) => ({ ...i, format: fmt }));
-        const keep = shortlist(judge(cand, known, [...recent, ...pool.map(text)], true), n * 3);
+        const judged = judge(cand, known, [...recent, ...pool.map(text)], true);
+        const keep = shortlist(judged, n * 3);
         pool = [...pool, ...keep];
         generated += keep.length;
+        for (const b of bankable(judged)) if (!reserve.some((r) => nearDuplicate(text(r), text(b)))) reserve.push(b);
       } catch (e) { generateNote += `${fmt}: ${String(e).slice(0, 120)}; `; }
     }
     writeFileSync(poolFile, JSON.stringify(pool, null, 1));
+    writeFileSync(reserveFile, JSON.stringify(reserve, null, 1));
   }
 
-  const plan = planWeek([...unusedSeed, ...pool], recent, older, days, counter);
+  // The reserve is part of the pool: a held line is picked as soon as nothing recent is close to it any more.
+  const plan = planWeek([...unusedSeed, ...pool, ...reserve], recent, older, days, counter);
   if (!plan.length) throw new Error("nothing left to post: the pool is empty and generation failed. " + generateNote);
   const manifest = [];
   for (const p of plan) {
@@ -69,9 +76,12 @@ async function main() {
     manifest.push({ date, id: p.item.id, format: p.item.format, text: text(p.item), theme: p.look.theme, style: p.look.style, video: file, cover: file.replace(/\.mp4$/, "-cover.png"), seconds: +r.seconds.toFixed(1), source: p.item.source });
     console.log(`${date} ${p.item.format.padEnd(11)} ${p.look.theme.padEnd(10)} ${p.look.style.layout.padEnd(6)} ${p.look.style.backdrop.padEnd(5)} ${text(p.item)}`);
   }
+  const usedNow = new Set(manifest.map((m) => m.text));
+  reserve = reserve.filter((r) => !usedNow.has(text(r)));
+  writeFileSync(reserveFile, JSON.stringify(reserve, null, 1));
   writeFileSync(usedFile, JSON.stringify([...used, ...manifest.map((m) => ({ text: m.text, date: m.date }))], null, 1));
   writeFileSync(counterFile, JSON.stringify({ n: counter + plan.length }));
-  writeFileSync(manifestFile, JSON.stringify({ start, generated, generateNote, cards: manifest }, null, 1));
+  writeFileSync(manifestFile, JSON.stringify({ start, generated, generateNote, banked: reserve.length, cards: manifest }, null, 1));
   console.log(`${manifest.length} cards, ${generated} newly written, manifest ${manifestFile}`);
 }
 main().catch((e) => { console.error(String(e).slice(0, 400)); process.exit(1); });

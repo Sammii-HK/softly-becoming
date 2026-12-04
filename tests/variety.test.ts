@@ -1,3 +1,4 @@
+import type { Item } from "../src/lib/content/schema";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ICONS, LAYOUTS, lookAt } from "../src/lib/video/variety";
@@ -64,4 +65,18 @@ test("a week never has two lines with the same opening, and recent lines block c
   const recent = ["Some days, getting dressed is the whole victory."];
   const planned = planWeek([{ id: "x", format: "quote", lines: ["Some mornings, getting dressed is the whole victory."], source: "hand" }], recent, [], 1, 0);
   assert.equal(planned.length, 0);
+});
+
+import { bankable, judge as judgeFn } from "../src/lib/content/pipeline";
+test("near copies are banked for later; rule breakers are not", () => {
+  const mk = (l: string): Item => ({ id: l, format: "quote", lines: [l], source: "model" });
+  const j = judgeFn([mk("Some mornings, getting dressed is the whole victory."), mk("Healing is a journey, always."), mk("A brand new thought about doors.")], [], ["Some days, getting dressed is the whole victory."]);
+  const banked = bankable(j).map((i) => i.lines[0]);
+  assert.deepEqual(banked, ["Some mornings, getting dressed is the whole victory."]);   // too close: kept for later
+  assert.ok(!banked.includes("Healing is a journey, always."));                           // cliche: gone for good
+});
+test("a banked line comes back when the window has moved on", () => {
+  const held: Item = { id: "h", format: "quote", lines: ["Some mornings, getting dressed is the whole victory."], source: "model" };
+  assert.equal(planWeek([held], ["Some days, getting dressed is the whole victory."], [], 1, 0).length, 0);   // still too close
+  assert.equal(planWeek([held], [], ["Some days, getting dressed is the whole victory."], 1, 0).length, 1);  // older than the window: fine
 });

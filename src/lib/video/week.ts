@@ -25,7 +25,7 @@ export function planWeek(pool: Item[], recentTexts: string[], oldTexts: string[]
   const week: string[] = [];
   const free = (it: Item) => {
     const t = text(it);
-    return !taken.some((u) => nearDuplicate(u, t)) && !oldTexts.some((u) => similarity(u, t) >= 0.55) && !week.some((w) => opening(w) === opening(t));
+    return !taken.some((u) => nearDuplicate(u, t)) && !oldTexts.some((u) => similarity(u, t) >= 0.9) // after the window only a near identical repeat is blocked: a banked near copy is good again && !week.some((w) => opening(w) === opening(t));
   };
   const out: Planned[] = [];
   for (const [i, fmt] of formatsFor(days, counter).entries()) {

@@ -40,6 +40,14 @@ export function judge(candidates: Item[], corpus: Item[], recent: string[] = [],
   });
 }
 
+/**
+ * Lines that failed ONLY because they are too close to a recent line or to another candidate. They are good lines at the wrong time:
+ * they go into the reserve and come back when the window has moved (Sammii, 4 Dec 2026: "never wasted").
+ */
+export function bankable(judged: Judged[]): Item[] {
+  return judged.filter((j) => j.issues.length > 0 && j.issues.every((i) => i.startsWith("too close to a recent line"))).map((j) => j.item);
+}
+
 /** Passing items, most specific first, never more than `n`, and no more than two sharing the same opening words. */
 export function shortlist(judged: Judged[], n: number): Item[] {
   const opening = (i: Item) => text(i).toLowerCase().split(/\s+/).slice(0, 3).join(" ");
