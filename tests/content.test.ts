@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { checkItem, specificity } from "../src/lib/content/rules";
 import { similarity } from "../src/lib/content/dedupe";
-import { judge, loadCorpus, shortlist, buildPrompt } from "../src/lib/content/pipeline";
+import { judge, loadCorpus, shortlist, buildPrompt, normaliseModelOutput } from "../src/lib/content/pipeline";
 import { contactSheet } from "../src/lib/content/sheet";
 import type { Item } from "../src/lib/content/schema";
 
@@ -25,6 +25,7 @@ test("hard rules catch each kind of fault", () => {
   has(q(["Rest — then begin."]), "dash");
   has(q(["Pick your favorite colour."]), "US spelling");
   has(q(["This will cure your stress."]), "treatment");
+  has(q(["You are fine"]), "punctuation");
   has(q(["you are fine."]), "capital");
   has(q(["Go, queen, you are allowed."]), "gendered");
   has(q(["You are allowed to rest."], "question"), "question mark");
@@ -68,4 +69,11 @@ test("shortlist does not fill up with one repeated opening", () => {
   const items = ["I let the tea go cold.", "I let the tea stay warm.", "I let the tea brew longer.", "I can open the window.", "I keep one small promise."].map((l, i) => ({ ...q([l]), id: `x${i}` }));
   const s = shortlist(judge(items, []), 5);
   assert.ok(s.filter((i) => i.lines[0].startsWith("I let the tea")).length <= 2);
+});
+
+test("model output is normalised: strings, and many items packed into one object", () => {
+  const a = normaliseModelOutput(["I rest.", { lines: ["I breathe.", "I pause."], theme: "rest" }], "affirmation");
+  assert.equal(a.length, 2);
+  const packed = normaliseModelOutput([{ lines: ["I rest.", "I breathe.", "I pause.", "I stop."] }], "affirmation");
+  assert.equal(packed.length, 4);
 });

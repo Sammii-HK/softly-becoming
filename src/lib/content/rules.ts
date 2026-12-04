@@ -33,6 +33,7 @@ export function checkItem(item: Item): string[] {
   if (US_SPELLING.test(t)) issues.push("US spelling");
   for (const c of CLICHES) if (c.test(t)) issues.push(`cliche: ${t.match(c)?.[0]}`);
   if (TREATMENT_CLAIMS.test(t)) issues.push("treatment or clinical claim");
+  if (!/[.?!]["\u201d']?\s*$/.test(t)) issues.push("does not end with punctuation");
   if (/\bi\b/.test(t)) issues.push('lowercase "i"');
   if (item.lines.some((l) => /^[a-z]/.test(l.trim()))) issues.push("line does not start with a capital");
   if (item.format === "affirmation" && !/^I\b/.test(item.lines[0].trim())) issues.push('affirmation must start with "I"');

@@ -79,13 +79,31 @@ Return ONLY a JSON array of objects: [{"lines":["..."],"theme":"..."}]. No other
 }
 
 /** Uses the headless Claude wrapper the estate already runs (CLAUDE_CLI_PATH, e.g. ~/.local/bin/claude-bg). Never a local model. */
-export async function generateWithClaude(prompt: string, model = process.env.CLAUDE_MODEL || "sonnet"): Promise<Item[]> {
+export async function generateWithClaude(prompt: string, format: Format, model = process.env.CLAUDE_MODEL || "sonnet"): Promise<Item[]> {
   const bin = process.env.CLAUDE_CLI_PATH || "claude";
   const { stdout } = await run(bin, ["--print", "--model", model, "--max-turns", "1", prompt], { timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
   const m = stdout.match(/\[[\s\S]*\]/);
   if (!m) throw new Error(`no JSON array in response: ${stdout.slice(0, 160)}`);
-  const raw = JSON.parse(m[0]) as { lines: string[]; theme?: string; format?: Format }[];
-  return raw.map((r, i) => ({ id: `gen-${Date.now().toString(36)}-${i}`, format: r.format ?? "quote", lines: r.lines, theme: r.theme, source: "model" as const }));
+  const raw = JSON.parse(m[0]) as unknown[];
+  return normaliseModelOutput(raw, format);
+}
+
+/** Models sometimes return plain strings, or pack many items into one object's `lines`. Accept both, one item each. */
+export function normaliseModelOutput(raw: unknown[], format: Format = "quote"): Item[] {
+  const out: Item[] = [];
+  const stamp = Date.now().toString(36);
+  const push = (lines: string[], theme?: string, f?: Format) => out.push({ id: `gen-${stamp}-${out.length}`, format: f ?? format, lines, theme, source: "model" });
+  for (const r of raw) {
+    if (typeof r === "string") push([r]);
+    else if (r && typeof r === "object" && Array.isArray((r as { lines?: unknown }).lines)) {
+      const o = r as { lines: string[]; theme?: string; format?: Format };
+      const f = o.format ?? format;
+      // A single-line format with many lines means the model packed several items together.
+      if (f !== "quote" && o.lines.length > 2) o.lines.forEach((l) => push([l], o.theme, f));
+      else push(o.lines, o.theme, f);
+    }
+  }
+  return out;
 }
 
 export { FORMATS };

@@ -27,7 +27,7 @@ async function main() {
     const format = a as Format;
     const n = Number(b ?? 12);
     if (!FORMATS.includes(format) || !Number.isInteger(n) || n < 1 || n > 60) throw new Error("usage: generate <format> <n 1-60> [theme]");
-    const candidates = (await generateWithClaude(buildPrompt(format, n * 4, c, corpus))).map((i) => ({ ...i, format }));
+    const candidates = (await generateWithClaude(buildPrompt(format, n * 4, c, corpus), format)).map((i) => ({ ...i, format }));
     const judged = judge(candidates, corpus);
     const keep = shortlist(judged, n);
     const stamp = new Date().toISOString().slice(0, 10);
