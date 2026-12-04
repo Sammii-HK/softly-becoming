@@ -5,6 +5,7 @@ import { loadCorpus } from "../src/lib/content/pipeline";
 import { renderAffirmationDeck } from "../src/lib/products/deck";
 import { renderPromptPack } from "../src/lib/products/promptpack";
 import { renderTracker } from "../src/lib/products/tracker";
+import { renderDailyPad } from "../src/lib/products/daily";
 import { clean } from "../src/lib/products/kit";
 import { PHONE, renderWallpaper } from "../src/lib/products/wallpaper";
 
@@ -39,4 +40,11 @@ test("wallpaper is a phone sized PNG", async () => {
   assert.equal(png.subarray(1, 4).toString(), "PNG");
   assert.equal(png.readUInt32BE(16), PHONE.w);
   assert.equal(png.readUInt32BE(20), PHONE.h);
+});
+
+test("daily pad: a cover and one page per day, questions rotate", async () => {
+  const qs = items.filter((i) => i.format === "question");
+  assert.ok(qs.length >= 18);
+  assert.equal(await pages(await renderDailyPad(qs, 31)), 32);
+  assert.equal(await pages(await renderDailyPad(qs, 7)), 8);
 });

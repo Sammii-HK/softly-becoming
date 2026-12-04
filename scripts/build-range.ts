@@ -9,6 +9,7 @@ import type { Item } from "../src/lib/content/schema";
 import { renderAffirmationDeck } from "../src/lib/products/deck";
 import { renderPromptPack } from "../src/lib/products/promptpack";
 import { renderTracker } from "../src/lib/products/tracker";
+import { renderDailyPad } from "../src/lib/products/daily";
 import { renderWallpaper } from "../src/lib/products/wallpaper";
 
 const OUT = join("out", "range");
@@ -40,6 +41,7 @@ async function main() {
     save(`${p.key.replace("_", "-")}-prompt-pack.pdf`, await renderPromptPack(packItems[p.key], { title: p.title, subtitle: p.subtitle, theme: p.theme, intro: INTRO }));
   }
   save("30-day-small-wins-tracker.pdf", await renderTracker());
+  save("gentle-daily-reflection-pad.pdf", await renderDailyPad(all.filter((i) => i.format === "question")));
 
   // Free sampler: six prompts (two from each pack) and a sheet of eight cards, merged into one PDF.
   const sample = PACKS.flatMap((p) => packItems[p.key].slice(0, 2));
