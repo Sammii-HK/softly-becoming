@@ -91,11 +91,11 @@ function formatEtsyDescription(description: string): string {
 • Personal inspiration
 
 ✨ ABOUT SOFTLY BECOMING:
-Supporting women in gentle transformation through beautiful, thoughtful design.
+Prompts, affirmations and journals for gentle beginnings.
 
 📧 Questions? Message us anytime - we're here to help!
 
-#quotegraphics #digitaldownload #instagramtemplates #socialmediagraphics #womenempowerment`;
+#quotegraphics #digitaldownload #instagramtemplates #socialmediagraphics #startingagain`;
 }
 
 async function uploadEtsyImages(listingId: number, imageUrls: string[]) {

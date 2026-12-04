@@ -204,7 +204,7 @@ export default function DynamicShopPage() {
         <div className="max-w-4xl mx-auto px-6 py-16 text-center">
           <h2 className="text-3xl font-serif mb-4">Get Free Daily Inspiration</h2>
           <p className="text-xl opacity-80 mb-8">
-            Join thousands receiving gentle reflections every morning
+            Gentle reflections in your inbox every morning, free
           </p>
           <a 
             href="/inbox" 

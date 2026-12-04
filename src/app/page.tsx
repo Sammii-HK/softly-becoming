@@ -15,7 +15,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Softly Becoming",
-    "description": "Daily gentle reflections, weekly letters, and beautiful quote collections for women rebuilding their lives with intention.",
+    "description": "Prompts, affirmations, journals and daily reflections for anyone in the middle of becoming.",
     "url": "https://softlybecoming.uk",
     "logo": "https://softlybecoming.uk/api/og?text=Softly%20Becoming&branding=true",
     "sameAs": [
@@ -73,11 +73,11 @@ export default function Home() {
                   <span className="text-purple-400">Becoming</span>
                 </h1>
                 <p className="text-2xl opacity-80 mb-6">
-                  Gentle reflections for women rebuilding with intention
+                  Reflection for anyone in the middle of becoming
                 </p>
                 <p className="text-lg opacity-70 leading-relaxed">
-                  Daily inspiration on social media. Weekly letters for deeper reflection.
-                  Beautiful digital quote collections for your own journey.
+                  Prompts, affirmations and journals for gentle beginnings. A free note each morning,
+                  weekly letters, and printable collections made for your own pace.
                 </p>
               </div>
 
@@ -90,7 +90,7 @@ export default function Home() {
                   Join the Daily Newsletter
                 </a>
                 <p className="text-sm opacity-60">
-                  Free gentle notes each morning. Join women rebuilding with intention.
+                  Free gentle notes each morning. One click to unsubscribe.
                 </p>
               </div>
             </div>
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-serif mb-6">Start Your Gentle Morning Ritual</h2>
           <p className="text-xl opacity-80 mb-8 max-w-2xl mx-auto">
-            Join thousands of women who start their day with intention, kindness, and gentle wisdom.
+            A calm start to the day, free, in your inbox.
           </p>
 
           <div className="bg-white rounded-2xl p-8 shadow-lg max-w-lg mx-auto">
@@ -181,7 +181,7 @@ export default function Home() {
               <h3 className="text-2xl font-serif mb-3">Start Your Gentle Morning Ritual</h3>
               <p className="text-gray-600 leading-relaxed">
                 One thoughtful reflection delivered to your inbox each morning.
-                Join women around the world who choose to rebuild with intention.
+                Read it with your coffee, or save it for later.
               </p>
             </div>
 
@@ -326,7 +326,7 @@ export default function Home() {
             <div className="md:col-span-2">
               <h3 className="text-2xl font-serif mb-4">Softly Becoming</h3>
               <p className="opacity-80 mb-4">
-                Supporting women in gentle transformation through daily inspiration and beautiful resources.
+                Prompts, affirmations and journals for gentle beginnings.
               </p>
               <div className="flex gap-4">
                 <a href="https://www.instagram.com/softly.becoming.studio/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-gray-600 hover:bg-gray-500 rounded-full flex items-center justify-center transition-colors" aria-label="Instagram">

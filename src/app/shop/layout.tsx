@@ -1,18 +1,18 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Beautiful Quote Collections - Digital Downloads for Women",
-  description: "Professional quote graphics for women rebuilding with intention. Instant download, personal & commercial licenses. Perfect for social media, websites, and inspiration.",
-  keywords: ["quote graphics", "digital downloads", "inspirational quotes", "social media templates", "women empowerment", "commercial license", "instant download"],
+  title: "Prompts, Affirmations and Quote Collections: Digital Downloads",
+  description: "Quote graphics, affirmations and journalling pages for gentle beginnings. Instant download, personal & commercial licenses. Perfect for social media, websites, and inspiration.",
+  keywords: ["quote graphics", "digital downloads", "inspirational quotes", "social media templates", "journalling prompts", "commercial license", "instant download"],
   openGraph: {
     title: "Softly Becoming - Beautiful Quote Collections",
-    description: "Professional quote graphics for women rebuilding with intention. Instant download with commercial license.",
-    images: ['/api/og?text=Beautiful%20Quote%20Collections%0AProfessional%20graphics%20for%20women&branding=true'],
+    description: "Quote graphics, affirmations and journalling pages for gentle beginnings. Instant download with commercial license.",
+    images: ['/api/og?text=Softly%20Becoming%0AGentle%20downloads%20for%20beginning%20again&branding=true'],
   },
   twitter: {
     title: "Beautiful Quote Collections - Softly Becoming",
-    description: "Professional quote graphics for women rebuilding with intention. Instant download with commercial license.",
-    images: ['/api/og?text=Beautiful%20Quote%20Collections%0AProfessional%20graphics%20for%20women&branding=true'],
+    description: "Quote graphics, affirmations and journalling pages for gentle beginnings. Instant download with commercial license.",
+    images: ['/api/og?text=Softly%20Becoming%0AGentle%20downloads%20for%20beginning%20again&branding=true'],
   },
 };
 
