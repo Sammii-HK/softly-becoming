@@ -77,3 +77,9 @@ test("model output is normalised: strings, and many items packed into one object
   const packed = normaliseModelOutput([{ lines: ["I rest.", "I breathe.", "I pause.", "I stop."] }], "affirmation");
   assert.equal(packed.length, 4);
 });
+
+test("default writer is Haiku and the pipeline never references a local model", async () => {
+  const src = (await import("node:fs")).readFileSync("src/lib/content/pipeline.ts", "utf8");
+  assert.match(src, /CLAUDE_MODEL \|\| "haiku"/);
+  assert.ok(!/ollama|bonsai|gemma|11434/i.test(src.replace(/never a local model/gi, "")));
+});

@@ -78,8 +78,8 @@ ${ex}
 Return ONLY a JSON array of objects: [{"lines":["..."],"theme":"..."}]. No other text.`;
 }
 
-/** Uses the headless Claude wrapper the estate already runs (CLAUDE_CLI_PATH, e.g. ~/.local/bin/claude-bg). Never a local model. */
-export async function generateWithClaude(prompt: string, format: Format, model = process.env.CLAUDE_MODEL || "sonnet"): Promise<Item[]> {
+/** Default writer is Haiku (Sammii, 4 Dec 2026: no Sonnet unless needed, no local models for public copy). Uses the headless Claude wrapper the estate already runs (CLAUDE_CLI_PATH, e.g. ~/.local/bin/claude-bg). Never a local model. */
+export async function generateWithClaude(prompt: string, format: Format, model = process.env.CLAUDE_MODEL || "haiku"): Promise<Item[]> {
   const bin = process.env.CLAUDE_CLI_PATH || "claude";
   const { stdout } = await run(bin, ["--print", "--model", model, "--max-turns", "1", prompt], { timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
   const m = stdout.match(/\[[\s\S]*\]/);
