@@ -10,14 +10,15 @@ interface ProductPack {
   version: string;
   generatedAt: string;
   totalImages: number;
+  unit?: string;
   description: string;
   previewImage: string;
   format: string;
   theme?: string;
   prices?: {
     personal: { priceId: string; amount: number; formatted: string };
-    commercial: { priceId: string; amount: number; formatted: string };
-    extended: { priceId: string; amount: number; formatted: string };
+    commercial?: { priceId: string; amount: number; formatted: string };
+    extended?: { priceId: string; amount: number; formatted: string };
   };
 }
 
@@ -88,13 +89,13 @@ export default function DynamicShopPage() {
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 py-16 text-center">
           <h1 className="text-5xl font-serif mb-6">
-            Beautiful Quote <span className="text-purple-400">Collections</span>
+            Prompts, journals <span className="text-purple-400">and cards</span>
           </h1>
           <p className="text-xl opacity-80 mb-4">
-            Professional quote graphics ready for your social media, website, or personal inspiration
+            Printable journals, affirmation cards, prompt packs, digital journals for your tablet, wallpapers and quote graphics, for gentle beginnings
           </p>
           <p className="text-lg opacity-60">
-            Instant download. Personal and commercial licences. Multiple formats included.
+            Instant download. Personal use licence included; commercial licences on quote graphics.
           </p>
         </div>
       </section>

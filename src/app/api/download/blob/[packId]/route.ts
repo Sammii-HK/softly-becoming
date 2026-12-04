@@ -35,7 +35,7 @@ export async function GET(
           session.payment_status === "paid") {
         isAuthorized = true;
         customerEmail = session.customer_details?.email || "";
-        licenseType = session.metadata?.license || "commercial";
+        licenseType = session.metadata?.license || session.metadata?.tier || "commercial";
       }
     } else if (token) {
       // Verify secure token

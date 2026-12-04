@@ -1,31 +1,8 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { shapeProducts, type StripeLikePrice, type StripeLikeProduct } from "@/lib/store/shape";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2023-10-16" });
-
-interface ProductPack {
-  packId: string;
-  packName: string;
-  series: string;
-  version: string;
-  generatedAt: string;
-  totalImages: number;
-  description: string;
-  previewImage: string;
-  format: string;
-  theme?: string;
-  prices: {
-    personal: { priceId: string; amount: number; formatted: string };
-    commercial: { priceId: string; amount: number; formatted: string };
-    extended: { priceId: string; amount: number; formatted: string };
-  };
-}
-
-interface SeriesData {
-  seriesName: string;
-  packs: ProductPack[];
-  lastUpdated: string;
-}
 
 export async function GET() {
   try {
@@ -49,73 +26,11 @@ export async function GET() {
       limit: 300, // Enough for all license tiers
     });
 
-    const allProducts: ProductPack[] = [];
-    const seriesMap = new Map<string, ProductPack[]>();
-
-    for (const product of stripeProducts.data) {
-      // Only process products that have our pack metadata
-      if (product.metadata?.packId && product.metadata?.totalImages) {
-        // Find all prices for this product, grouped by license tier
-        const productPrices = allPrices.data.filter(price => price.product === product.id);
-        
-        const prices = {
-          personal: productPrices.find(p => p.metadata?.licenseType === 'personal'),
-          commercial: productPrices.find(p => p.metadata?.licenseType === 'commercial'),
-          extended: productPrices.find(p => p.metadata?.licenseType === 'extended')
-        };
-
-        // Only include products that have all three license tiers
-        if (prices.personal && prices.commercial && prices.extended) {
-          const productPack: ProductPack = {
-            packId: product.metadata.packId,
-            packName: product.name,
-            series: product.metadata.series || 'unknown',
-            version: product.metadata.version || "1.0",
-            generatedAt: product.metadata.generatedAt || new Date(product.created * 1000).toISOString(),
-            totalImages: parseInt(product.metadata.totalImages),
-            description: product.description || "",
-            previewImage: product.images[0] || `/api/og?text=${encodeURIComponent(product.name)}&branding=true`,
-            format: product.metadata.format || "both",
-            theme: product.metadata.theme,
-            prices: {
-              personal: {
-                priceId: prices.personal.id,
-                amount: prices.personal.unit_amount || 0,
-                formatted: `£${((prices.personal.unit_amount || 0) / 100).toFixed(2)}`
-              },
-              commercial: {
-                priceId: prices.commercial.id,
-                amount: prices.commercial.unit_amount || 0,
-                formatted: `£${((prices.commercial.unit_amount || 0) / 100).toFixed(2)}`
-              },
-              extended: {
-                priceId: prices.extended.id,
-                amount: prices.extended.unit_amount || 0,
-                formatted: `£${((prices.extended.unit_amount || 0) / 100).toFixed(2)}`
-              }
-            }
-          };
-
-          allProducts.push(productPack);
-
-          // Group by series
-          if (!seriesMap.has(productPack.series)) {
-            seriesMap.set(productPack.series, []);
-          }
-          seriesMap.get(productPack.series)!.push(productPack);
-        }
-      }
-    }
-
-    // Convert series map to array
-    const allSeries: SeriesData[] = Array.from(seriesMap.entries()).map(([seriesName, packs]) => ({
-      seriesName,
-      packs: packs.sort((a, b) => new Date(b.generatedAt).getTime() - new Date(a.generatedAt).getTime()),
-      lastUpdated: new Date().toISOString(),
-    }));
-
-    // Sort products by creation date (newest first)
-    allProducts.sort((a, b) => new Date(b.generatedAt).getTime() - new Date(a.generatedAt).getTime());
+    // Personal is the only price a product must have; commercial and extended are optional (quote packs only).
+    const { series: allSeries, products: allProducts } = shapeProducts(
+      stripeProducts.data as unknown as StripeLikeProduct[],
+      allPrices.data as unknown as StripeLikePrice[],
+    );
 
     return NextResponse.json({
       series: allSeries,

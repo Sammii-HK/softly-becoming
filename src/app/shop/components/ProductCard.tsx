@@ -9,12 +9,13 @@ interface ProductPack {
   series: string;
   description: string;
   totalImages: number;
+  unit?: string;
   previewImage: string;
   format: string;
   prices?: {
     personal: { priceId: string; amount: number; formatted: string };
-    commercial: { priceId: string; amount: number; formatted: string };
-    extended: { priceId: string; amount: number; formatted: string };
+    commercial?: { priceId: string; amount: number; formatted: string };
+    extended?: { priceId: string; amount: number; formatted: string };
   };
 }
 
@@ -23,16 +24,18 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const [selectedTier, setSelectedTier] = useState<LicenseTier>('commercial');
+  const [selectedTier, setSelectedTier] = useState<LicenseTier>(product.prices && !product.prices.commercial ? 'personal' : 'commercial');
   const [loading, setLoading] = useState(false);
   const currency = getDefaultCurrency();
 
   // Use Stripe prices as SSOT (already formatted from API) or fallback to calculated prices
-  const prices = product.prices || {
+  const prices: Partial<Record<LicenseTier, { priceId: string; amount: number; formatted: string }>> = product.prices || {
     personal: { priceId: '', amount: 399, formatted: '£3.99' },
     commercial: { priceId: '', amount: 799, formatted: '£7.99' },
     extended: { priceId: '', amount: 1299, formatted: '£12.99' }
   };
+  // Printables and journals are personal use only: show just the licences that exist for this product.
+  const tiers = (['personal', 'commercial', 'extended'] as const).filter((t) => prices[t]);
 
   const handlePurchase = async () => {
     setLoading(true);
@@ -43,7 +46,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           productId: product.packId,
-          priceId: prices[selectedTier].priceId,
+          priceId: prices[selectedTier]?.priceId,
           productName: `${product.packName} (${selectedTier} license)`
         })
       });
@@ -76,7 +79,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           }}
         />
         <div className="absolute top-4 right-4 bg-white px-3 py-1 rounded-full text-sm font-medium">
-          {product.totalImages} images
+          {product.totalImages} {product.unit || 'images'}
         </div>
         <div className="absolute top-4 left-4 bg-black/70 text-white px-2 py-1 rounded text-xs">
           {product.series.replace('-', ' ')}
@@ -92,7 +95,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="mb-6">
           <h4 className="font-medium mb-3 text-sm">choose your licence:</h4>
           <div className="space-y-2">
-            {(['personal', 'commercial', 'extended'] as const).map((tier) => (
+            {tiers.map((tier) => (
               <label key={tier} className={`flex items-center justify-between p-3 border-2 rounded-lg cursor-pointer transition-all ${
                 selectedTier === tier 
                   ? 'border-gray-900 bg-gray-50' 
@@ -135,7 +138,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                   </div>
                 </div>
                 <div className="text-lg font-light">
-                  {prices[tier].formatted}
+                  {prices[tier]?.formatted}
                 </div>
               </label>
             ))}
@@ -148,7 +151,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           disabled={loading}
           className="w-full bg-gray-900 text-white py-4 px-4 rounded-lg font-medium hover:bg-gray-800 disabled:opacity-50 transition-all"
         >
-          {loading ? 'processing...' : 'get the pack'}
+          {loading ? 'processing...' : (product.unit && product.unit !== 'images' ? 'get it now' : 'get the pack')}
         </button>
 
         <div className="text-xs text-gray-500 mt-3 text-center">
