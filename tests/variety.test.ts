@@ -5,26 +5,12 @@ import { formatsFor, planWeek, topicFor } from "../src/lib/video/week";
 import { iconNames } from "../src/lib/products/icons";
 import { loadCorpus } from "../src/lib/content/pipeline";
 
-test("neighbouring cards always differ in colour, layout and backdrop, over a year", () => {
-  for (let c = 0; c < 365; c++) {
-    const a = lookAt(c), b = lookAt(c + 1);
-    assert.notEqual(a.theme, b.theme, `colour at ${c}`);
-    assert.notEqual(a.style.layout, b.style.layout, `layout at ${c}`);
-    assert.notEqual(a.style.backdrop, b.style.backdrop, `backdrop at ${c}`);
-  }
-});
-
-test("the same colour, layout and backdrop do not return within 90 cards", () => {
-  const key = (c: number) => { const l = lookAt(c); return `${l.theme}|${l.style.layout}|${l.style.backdrop}`; };
-  for (let c = 0; c < 300; c++) for (let d = 1; d <= 90; d++) assert.notEqual(key(c), key(c + d), `${c} and ${c + d}`);
-});
-
-test("over 12 weeks every layout, colour and icon is used and typing speed varies", () => {
+test("plain cards: neighbours always differ in colour, every colour is used, nothing else is decorated", () => {
+  for (let c = 0; c < 365; c++) assert.notEqual(lookAt(c).theme, lookAt(c + 1).theme, `colour at ${c}`);
   const looks = Array.from({ length: 84 }, (_, c) => lookAt(c));
   assert.equal(new Set(looks.map((l) => l.theme)).size, 8);
-  assert.equal(new Set(looks.map((l) => l.style.layout)).size, LAYOUTS.length);
-  assert.ok(new Set(looks.map((l) => l.style.icon)).size >= 8);
-  assert.ok(new Set(looks.map((l) => l.style.cps)).size >= 4);
+  assert.ok(looks.every((l) => l.style.layout === "left" && l.style.backdrop === "plain" && !l.style.icon), "no icons, backdrops or other layouts");
+  assert.ok(new Set(looks.map((l) => l.style.cps)).size >= 4, "typing speed still varies");
 });
 
 test("every icon the cards use exists in Lucide", () => {
@@ -34,7 +20,7 @@ test("every icon the cards use exists in Lucide", () => {
 
 test("a week uses different formats on neighbouring days and never reuses a line", () => {
   const pool = loadCorpus().filter((i) => i.source !== "legacy");
-  const w = planWeek(pool, [], 7, 0);
+  const w = planWeek(pool, [], [], 7, 0);
   assert.equal(w.length, 7);
   for (let i = 1; i < w.length; i++) assert.notEqual(w[i].item.format, w[i - 1].item.format);
   assert.equal(new Set(w.map((p) => p.item.id)).size, 7);
@@ -43,11 +29,39 @@ test("a week uses different formats on neighbouring days and never reuses a line
 test("lines used before are not picked again, and the plan stops rather than repeating", () => {
   const pool = loadCorpus().filter((i) => i.source !== "legacy" && i.format === "checkin");
   const used = pool.map((i) => i.lines.join(" "));
-  assert.equal(planWeek(pool, used, 7, 0).length, 0);
+  assert.equal(planWeek(pool, used, [], 7, 0).length, 0);
 });
 
 test("topics change from week to week", () => {
   assert.notEqual(topicFor(0), topicFor(7));
   assert.equal(topicFor(0), topicFor(6));
   assert.equal(formatsFor(7, 0).length, 7);
+});
+
+import { nearDuplicate, wordDistance, longestRun } from "../src/lib/content/dedupe";
+test("the same line with one or two words changed counts as a duplicate", () => {
+  assert.equal(wordDistance("I let today be ordinary.", "I let today be quiet."), 1);
+  assert.ok(nearDuplicate("I let today be ordinary.", "I let today be quiet."));
+  assert.ok(nearDuplicate("Start again quietly. Nobody needs the announcement.", "Start again quietly. Nobody needs the fanfare."));
+  assert.ok(nearDuplicate("Some days, getting dressed is the whole victory.", "Some mornings, getting dressed is the whole victory."));
+  assert.ok(nearDuplicate("The kindest thing you did today might be invisible.", "The kindest thing you did this week might be invisible."));
+});
+test("four words in a row, or the same opening, counts too", () => {
+  assert.equal(longestRun("you are allowed to rest", "I know you are allowed to stop"), 4);
+  assert.ok(!nearDuplicate("What you needed then is not what you need now.", "Rest is not what you do when everything is finished."), "shared filler words alone are not a copy");
+  assert.ok(nearDuplicate("Rest is part of the work, not a reward for it.", "Nobody earns rest. Rest is part of the work."));
+  assert.ok(nearDuplicate("Peace can feel boring at first. Stay a while.", "Peace can feel boring when you are used to noise."));
+});
+test("different ideas, and a different ending to a common opening, are fine", () => {
+  assert.ok(!nearDuplicate("Some days, getting dressed is the whole victory.", "The door you closed gently is still closed."));
+  assert.ok(!nearDuplicate("I am allowed to rest on a Tuesday afternoon.", "I am allowed to begin without being ready."));
+  assert.ok(!nearDuplicate("What am I tired of explaining?", "Where in my day do I feel most like myself?"));
+});
+test("a week never has two lines with the same opening, and recent lines block close copies", () => {
+  const pool = loadCorpus().filter((i) => i.source !== "legacy");
+  const w = planWeek(pool, [], [], 7, 0).map((p) => p.item.lines.join(" ").toLowerCase().split(/\s+/).slice(0, 2).join(" "));
+  assert.equal(new Set(w).size, w.length);
+  const recent = ["Some days, getting dressed is the whole victory."];
+  const planned = planWeek([{ id: "x", format: "quote", lines: ["Some mornings, getting dressed is the whole victory."], source: "hand" }], recent, [], 1, 0);
+  assert.equal(planned.length, 0);
 });

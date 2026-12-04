@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { FORMATS, Format, Item, text } from "./schema";
 import { checkItem, specificity } from "./rules";
-import { nearest } from "./dedupe";
+import { nearDuplicate, nearest } from "./dedupe";
 import { truths, expands, resolves, affirmA, affirmB, versions, messages } from "../generator/data";
 
 const run = promisify(execFile);
@@ -26,10 +26,13 @@ export function loadCorpus(dir = join(process.cwd(), "data", "content")): Item[]
 
 export interface Judged { item: Item; issues: string[]; duplicateOf?: string; score: number }
 
-export function judge(candidates: Item[], corpus: Item[]): Judged[] {
+/** `recent` and (with `strictBatch`) earlier candidates in the same batch must not be near copies: used when writing for posting. */
+export function judge(candidates: Item[], corpus: Item[], recent: string[] = [], strictBatch = false): Judged[] {
   const accepted: Item[] = [];
   return candidates.map((item) => {
     const issues = checkItem(item);
+    const close = [...recent, ...(strictBatch ? accepted.map(text) : [])].find((t) => nearDuplicate(t, text(item)));
+    if (close) issues.push(`too close to a recent line: "${close}"`);
     const near = nearest(item, [...corpus, ...accepted]);
     if (near) issues.push(`too close to existing: "${text(near.item)}"`);
     if (!issues.length) accepted.push(item);
@@ -67,7 +70,7 @@ const SHAPE: Record<Format, string> = {
   checkin: "A very short daily check in question ending in a question mark, at most 14 words.",
 };
 
-export function buildPrompt(format: Format, n: number, theme: string | undefined, examples: Item[]): string {
+export function buildPrompt(format: Format, n: number, theme: string | undefined, examples: Item[], avoid: string[] = []): string {
   const ex = examples.filter((e) => e.format === format && e.source === "hand").slice(0, 8).map((e) => `- ${e.lines.join(" / ")}`).join("\n");
   return `${HOUSE}
 
@@ -75,7 +78,7 @@ Write ${n} different ${format} items. ${SHAPE[format]}${theme ? ` Theme: ${theme
 Good examples of the standard (do not repeat or paraphrase them):
 ${ex}
 
-Return ONLY a JSON array of objects: [{"lines":["..."],"theme":"..."}]. No other text.`;
+${avoid.length ? `Recent lines. Do not repeat them, reword them lightly, or reuse their openings or ideas:\n${avoid.slice(-40).map((a) => `- ${a}`).join("\n")}\n\n` : ""}Return ONLY a JSON array of objects: [{"lines":["..."],"theme":"..."}]. No other text.`;
 }
 
 /** Default writer is Haiku (Sammii, 4 Dec 2026: no Sonnet unless needed, no local models for public copy). Uses the headless Claude wrapper the estate already runs (CLAUDE_CLI_PATH, e.g. ~/.local/bin/claude-bg). Never a local model. */
