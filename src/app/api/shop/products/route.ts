@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { shapeProducts, type StripeLikePrice, type StripeLikeProduct } from "@/lib/store/shape";
 
+// Cached for five minutes: the home page and the shop both read this, and every read costs two Stripe list calls.
+export const revalidate = 300;
+
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2023-10-16" });
 
 export async function GET() {
