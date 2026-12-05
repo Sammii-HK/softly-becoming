@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Softly Becoming: gentle quotes</title>
+    <link>https://www.softlybecoming.uk/shop</link>
+    <description>Quiet quotes about beginning again, rest and ordinary days, from Softly Becoming.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Fri, 11 Dec 2026 13:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.softlybecoming.uk/pinterest/quotes.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>You can miss who you were and still refuse to go back.</title>
+      <link>https://www.softlybecoming.uk/shop?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=quotes&amp;utm_content=quotes-seed-quote-02</link>
+      <guid isPermaLink="false">softly-quotes-seed-quote-02</guid>
+      <description>You can miss who you were and still refuse to go back. A quiet quote from Softly Becoming.</description>
+      <pubDate>Fri, 11 Dec 2026 13:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-02.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-02.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>The kindest thing you did today might be invisible. Count it anyway.</title>
+      <link>https://www.softlybecoming.uk/shop?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=quotes&amp;utm_content=quotes-seed-quote-10</link>
+      <guid isPermaLink="false">softly-quotes-seed-quote-10</guid>
+      <description>The kindest thing you did today might be invisible. Count it anyway. A gentle quote about the ordinary days, from Softly Becoming.</description>
+      <pubDate>Thu, 10 Dec 2026 13:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-10.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-10.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>A softer life is built one unhurried morning at a time.</title>
+      <link>https://www.softlybecoming.uk/shop?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=quotes&amp;utm_content=quotes-seed-quote-16</link>
+      <guid isPermaLink="false">softly-quotes-seed-quote-16</guid>
+      <description>A softer life is built one unhurried morning at a time. A quiet quote from Softly Becoming.</description>
+      <pubDate>Wed, 09 Dec 2026 13:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-16.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/quotes-seed-quote-16.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>

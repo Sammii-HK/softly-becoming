@@ -1,0 +1,1063 @@
+{
+ "boards": {
+  "affirmations": {
+   "pins": [
+    {
+     "id": "range-affirmation-01",
+     "format": "affirmation",
+     "lines": [
+      "I am allowed to rest on a Tuesday afternoon."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "seed-affirmation-14",
+     "format": "affirmation",
+     "lines": [
+      "I have room in this day."
+     ],
+     "source": "hand",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "range-affirmation-02",
+     "format": "affirmation",
+     "lines": [
+      "I let today be a day of mostly nothing."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "range-affirmation-08",
+     "format": "affirmation",
+     "lines": [
+      "I can let today end early if I need it to."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "range-affirmation-06",
+     "format": "affirmation",
+     "lines": [
+      "I am learning to sit still without fixing anything."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "seed-affirmation-07",
+     "format": "affirmation",
+     "lines": [
+      "I let today be ordinary."
+     ],
+     "source": "hand",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "range-affirmation-05",
+     "format": "affirmation",
+     "lines": [
+      "I can pause without it meaning I have failed."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    },
+    {
+     "id": "range-affirmation-07",
+     "format": "affirmation",
+     "lines": [
+      "I am allowed to be tired without explanation."
+     ],
+     "theme": "range",
+     "source": "model",
+     "fromPack": "sb-affirmation-deck"
+    }
+   ],
+   "held": [
+    {
+     "id": "range-affirmation-03",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-04",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-09",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-10",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-11",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-12",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-13",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-14",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-15",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-16",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-17",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "range-affirmation-18",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-01",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-02",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-03",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-04",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-05",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-06",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-08",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-09",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-10",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-11",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-12",
+     "reason": "kept for the paid deck (preview cap)"
+    },
+    {
+     "id": "seed-affirmation-13",
+     "reason": "kept for the paid deck (preview cap)"
+    }
+   ]
+  },
+  "journal-prompts": {
+   "pins": [
+    {
+     "id": "range-prompt-rebuilding-01",
+     "format": "prompt",
+     "lines": [
+      "Write a letter to what you are leaving behind."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-01",
+     "format": "question",
+     "lines": [
+      "What one thing made sense today even if nothing else did?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "seed-prompt-02",
+     "format": "prompt",
+     "lines": [
+      "Describe the room where you feel most like yourself."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-question-02",
+     "format": "question",
+     "lines": [
+      "What is one honest thing about today?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-rebuilding-02",
+     "format": "prompt",
+     "lines": [
+      "List what you built this week, however imperfect."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-03",
+     "format": "question",
+     "lines": [
+      "What would I do tomorrow if I was not scared?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-01",
+     "format": "prompt",
+     "lines": [
+      "List the times this week you did not apologise for your choices."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-04",
+     "format": "question",
+     "lines": [
+      "What small rebellion did I stage today?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-02",
+     "format": "prompt",
+     "lines": [
+      "Write about a moment this week when you knew your own mind."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-05",
+     "format": "question",
+     "lines": [
+      "How have I surprised myself this week?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-03",
+     "format": "prompt",
+     "lines": [
+      "Describe an ordinary morning when you did exactly what you wanted to do."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-07",
+     "format": "question",
+     "lines": [
+      "What is worth celebrating about today no matter how small?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-05",
+     "format": "prompt",
+     "lines": [
+      "List three choices this week that were entirely yours."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-06",
+     "format": "question",
+     "lines": [
+      "How have I been brave this week even in small ways?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-06",
+     "format": "prompt",
+     "lines": [
+      "Write down three reasons to believe in yourself today."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-08",
+     "format": "question",
+     "lines": [
+      "What story did I tell myself today that is not helping?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "seed-prompt-01",
+     "format": "prompt",
+     "lines": [
+      "Write about a small thing that went quietly well this week."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-01",
+     "format": "question",
+     "lines": [
+      "What did I need today that I did not ask for?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-prompt-letting_go-03",
+     "format": "prompt",
+     "lines": [
+      "Describe the weight of a decision you stopped trying to control."
+     ],
+     "theme": "letting_go",
+     "source": "model",
+     "fromPack": "sb-letting-go-prompts"
+    },
+    {
+     "id": "seed-question-07",
+     "format": "question",
+     "lines": [
+      "What is one thing I can set down tonight?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-prompt-letting_go-02",
+     "format": "prompt",
+     "lines": [
+      "Write about something you held onto for years and finally released."
+     ],
+     "theme": "letting_go",
+     "source": "model",
+     "fromPack": "sb-letting-go-prompts"
+    },
+    {
+     "id": "seed-question-09",
+     "format": "question",
+     "lines": [
+      "What would make tomorrow feel lighter?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-prompt-letting_go-05",
+     "format": "prompt",
+     "lines": [
+      "Name one belief you outgrew this year."
+     ],
+     "theme": "letting_go",
+     "source": "model",
+     "fromPack": "sb-letting-go-prompts"
+    },
+    {
+     "id": "range-question-09",
+     "format": "question",
+     "lines": [
+      "What do I know that I will not say?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-letting_go-04",
+     "format": "prompt",
+     "lines": [
+      "Write about a fear that lost its grip on you."
+     ],
+     "theme": "letting_go",
+     "source": "model",
+     "fromPack": "sb-letting-go-prompts"
+    },
+    {
+     "id": "range-question-10",
+     "format": "question",
+     "lines": [
+      "What am I afraid to admit even to myself?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-letting_go-06",
+     "format": "prompt",
+     "lines": [
+      "Describe the moment you realised you could not fix someone else."
+     ],
+     "theme": "letting_go",
+     "source": "model",
+     "fromPack": "sb-letting-go-prompts"
+    },
+    {
+     "id": "range-question-11",
+     "format": "question",
+     "lines": [
+      "What word or phrase keeps circling back to me?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-rebuilding-03",
+     "format": "prompt",
+     "lines": [
+      "List the small habits that are holding you together right now."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-12",
+     "format": "question",
+     "lines": [
+      "When was I kinder than I needed to be, and why?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-rebuilding-04",
+     "format": "prompt",
+     "lines": [
+      "Write a note to yourself from six months into this rebuild."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-13",
+     "format": "question",
+     "lines": [
+      "When did someone see me more clearly than I see myself?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-rebuilding-05",
+     "format": "prompt",
+     "lines": [
+      "Describe the first day you felt capable of trying again."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-14",
+     "format": "question",
+     "lines": [
+      "When do I feel most honest with another person?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-rebuilding-06",
+     "format": "prompt",
+     "lines": [
+      "Write down what you have learned by having to start over."
+     ],
+     "theme": "rebuilding",
+     "source": "model",
+     "fromPack": "sb-rebuilding-prompts"
+    },
+    {
+     "id": "range-question-15",
+     "format": "question",
+     "lines": [
+      "What piece of advice have I given that I need to follow?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "range-prompt-self_trust-07",
+     "format": "prompt",
+     "lines": [
+      "Describe a decision you made alone that turned out well."
+     ],
+     "theme": "self_trust",
+     "source": "model",
+     "fromPack": "sb-self-trust-prompts"
+    },
+    {
+     "id": "range-question-16",
+     "format": "question",
+     "lines": [
+      "What would happen if I asked for help instead of hiding?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "seed-prompt-03",
+     "format": "prompt",
+     "lines": [
+      "List three things you are carrying that are not yours to carry."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-question-17",
+     "format": "question",
+     "lines": [
+      "Where in my body do I carry things that are not mine?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "seed-prompt-07",
+     "format": "prompt",
+     "lines": [
+      "Name one thing you are ready to stop apologising for."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "range-question-18",
+     "format": "question",
+     "lines": [
+      "What does my body need that I keep ignoring?"
+     ],
+     "theme": "range",
+     "source": "model"
+    },
+    {
+     "id": "seed-prompt-08",
+     "format": "prompt",
+     "lines": [
+      "Write about a time you were braver than you felt."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-02",
+     "format": "question",
+     "lines": [
+      "What am I pretending not to know?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-prompt-09",
+     "format": "prompt",
+     "lines": [
+      "Describe what rest looks like for you, in detail."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-03",
+     "format": "question",
+     "lines": [
+      "Who feels easy to be around, and why?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-prompt-10",
+     "format": "prompt",
+     "lines": [
+      "Write the first line of your next chapter, then stop."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-05",
+     "format": "question",
+     "lines": [
+      "What am I tired of explaining?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-prompt-11",
+     "format": "prompt",
+     "lines": [
+      "Choose one object near you and write about why you keep it."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-08",
+     "format": "question",
+     "lines": [
+      "What did I do today that my younger self would be proud of?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-prompt-12",
+     "format": "prompt",
+     "lines": [
+      "Describe a place you feel safe, using all five senses."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-10",
+     "format": "question",
+     "lines": [
+      "Which part of me needs gentleness right now?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-11",
+     "format": "question",
+     "lines": [
+      "What is working, even if it is small?"
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-question-12",
+     "format": "question",
+     "lines": [
+      "What am I ready to forgive, even if nobody ever asks?"
+     ],
+     "source": "hand"
+    }
+   ],
+   "held": [
+    {
+     "id": "range-prompt-rebuilding-23",
+     "reason": "too close to range-prompt-rebuilding-06"
+    },
+    {
+     "id": "range-prompt-rebuilding-07",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-08",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-09",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-10",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-11",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-12",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-13",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-14",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-15",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-16",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-17",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-18",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-19",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-20",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-21",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-22",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-rebuilding-24",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-04",
+     "reason": "too close to range-prompt-self_trust-02"
+    },
+    {
+     "id": "range-prompt-self_trust-16",
+     "reason": "too close to range-prompt-self_trust-11"
+    },
+    {
+     "id": "range-prompt-self_trust-19",
+     "reason": "too close to range-prompt-self_trust-02"
+    },
+    {
+     "id": "range-prompt-self_trust-08",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-09",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-10",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-11",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-12",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-13",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-14",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-15",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-17",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-18",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-20",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-21",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-22",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-23",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-self_trust-24",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-12",
+     "reason": "too close to range-prompt-letting_go-07"
+    },
+    {
+     "id": "range-prompt-letting_go-21",
+     "reason": "too close to range-prompt-letting_go-06"
+    },
+    {
+     "id": "range-prompt-letting_go-23",
+     "reason": "too close to range-prompt-letting_go-15"
+    },
+    {
+     "id": "range-prompt-letting_go-24",
+     "reason": "too close to range-prompt-letting_go-10"
+    },
+    {
+     "id": "range-prompt-letting_go-07",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-08",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-09",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-10",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-11",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-13",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-14",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-15",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-16",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-17",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-18",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-19",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-20",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-22",
+     "reason": "kept for the paid pack (preview cap)"
+    },
+    {
+     "id": "range-prompt-letting_go-01",
+     "reason": "too close to range-prompt-rebuilding-01"
+    },
+    {
+     "id": "seed-prompt-04",
+     "reason": "too close to range-prompt-rebuilding-04"
+    },
+    {
+     "id": "seed-prompt-05",
+     "reason": "too close to range-prompt-self_trust-03"
+    },
+    {
+     "id": "seed-prompt-06",
+     "reason": "too close to range-prompt-rebuilding-06"
+    },
+    {
+     "id": "seed-question-04",
+     "reason": "too close to range-question-03"
+    },
+    {
+     "id": "seed-question-06",
+     "reason": "too close to range-question-14"
+    }
+   ]
+  },
+  "quotes": {
+   "pins": [
+    {
+     "id": "seed-quote-01",
+     "format": "quote",
+     "lines": [
+      "Some days, getting dressed is the whole victory."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-05",
+     "format": "quote",
+     "lines": [
+      "The door you closed gently is still closed. That is allowed."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-13",
+     "format": "quote",
+     "lines": [
+      "Be as patient with yourself as you are with a slow kettle."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-15",
+     "format": "quote",
+     "lines": [
+      "You can leave the washing up and still be someone who cares."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-16",
+     "format": "quote",
+     "lines": [
+      "A softer life is built one unhurried morning at a time."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-10",
+     "format": "quote",
+     "lines": [
+      "The kindest thing you did today might be invisible. Count it anyway."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-02",
+     "format": "quote",
+     "lines": [
+      "You can miss who you were and still refuse to go back."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-03",
+     "format": "quote",
+     "lines": [
+      "Healing is mostly small, ordinary Tuesdays."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-04",
+     "format": "quote",
+     "lines": [
+      "You do not owe anyone an explanation for your quiet."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-06",
+     "format": "quote",
+     "lines": [
+      "Peace can feel boring at first. Stay a while."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-07",
+     "format": "quote",
+     "lines": [
+      "Not every ending needs a lesson. Some just need a rest."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-08",
+     "format": "quote",
+     "lines": [
+      "You are allowed to outgrow the version of you that survived."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-09",
+     "format": "quote",
+     "lines": [
+      "Start again quietly. Nobody needs the announcement."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-11",
+     "format": "quote",
+     "lines": [
+      "What you needed then is not what you need now. Ask again."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-12",
+     "format": "quote",
+     "lines": [
+      "Let the day be ordinary. Ordinary is where you recover."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-14",
+     "format": "quote",
+     "lines": [
+      "Some of me is still tender. I am letting it be."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-18",
+     "format": "quote",
+     "lines": [
+      "You do not have to be fixed to be worth sitting beside."
+     ],
+     "source": "hand"
+    },
+    {
+     "id": "seed-quote-17",
+     "format": "quote",
+     "lines": [
+      "Rest is not what you do when everything is finished. It is how things get finished."
+     ],
+     "source": "hand"
+    }
+   ],
+   "held": []
+  }
+ }
+}

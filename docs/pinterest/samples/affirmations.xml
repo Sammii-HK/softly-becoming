@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Softly Becoming: gentle affirmations</title>
+    <link>https://www.softlybecoming.uk/shop</link>
+    <description>Short, gentle affirmations for starting again, from Softly Becoming.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Sat, 12 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.softlybecoming.uk/pinterest/affirmations.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>I am allowed to be tired without explanation.</title>
+      <link>https://www.softlybecoming.uk/shop/sb-affirmation-deck?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=affirmations&amp;utm_content=affirmations-range-affirmation-07</link>
+      <guid isPermaLink="false">softly-affirmations-range-affirmation-07</guid>
+      <description>I am allowed to be tired without explanation. One of the cards in the Gentle Affirmation Deck: printable affirmation cards from Softly Becoming.</description>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/affirmations-range-affirmation-07.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/affirmations-range-affirmation-07.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>I can pause without it meaning I have failed.</title>
+      <link>https://www.softlybecoming.uk/shop/sb-affirmation-deck?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=affirmations&amp;utm_content=affirmations-range-affirmation-05</link>
+      <guid isPermaLink="false">softly-affirmations-range-affirmation-05</guid>
+      <description>I can pause without it meaning I have failed. One of the cards in the Gentle Affirmation Deck: printable affirmation cards from Softly Becoming.</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/affirmations-range-affirmation-05.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/affirmations-range-affirmation-05.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>I let today be ordinary.</title>
+      <link>https://www.softlybecoming.uk/shop/sb-affirmation-deck?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=affirmations&amp;utm_content=affirmations-seed-affirmation-07</link>
+      <guid isPermaLink="false">softly-affirmations-seed-affirmation-07</guid>
+      <description>I let today be ordinary. One of the cards in the Gentle Affirmation Deck: printable affirmation cards from Softly Becoming.</description>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/affirmations-seed-affirmation-07.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/affirmations-seed-affirmation-07.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>
