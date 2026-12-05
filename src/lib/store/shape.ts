@@ -6,7 +6,7 @@ export type Tier = "personal";
 export interface TierPrice { priceId: string; amount: number; formatted: string }
 export interface ProductPack {
   packId: string; packName: string; series: string; version: string; generatedAt: string;
-  totalImages: number; unit: string; description: string; previewImage: string; format: string; theme?: string;
+  totalImages: number; unit: string; description: string; previewImage: string; images: string[]; format: string; theme?: string;
   /** Personal use only: the shop sells one licence. */
   prices: { personal: TierPrice };
 }
@@ -30,6 +30,7 @@ export function shapeProducts(products: StripeLikeProduct[], prices: StripeLikeP
       generatedAt: product.metadata.generatedAt || new Date(product.created * 1000).toISOString(),
       totalImages: parseInt(product.metadata.totalImages, 10), unit: product.metadata.unit || "images",
       description: product.description || "",
+      images: product.images,
       previewImage: product.images[0] || `/api/og?text=${encodeURIComponent(product.name)}&branding=true`,
       format: product.metadata.format || "both", theme: product.metadata.theme,
       prices: { personal: money(personal) },

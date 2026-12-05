@@ -21,7 +21,7 @@ export default function FeaturedProducts({ limit = 4, heading, empty }: { limit?
   const grid = (
     <div className={`grid gap-6 ${limit <= 2 ? 'grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
       {(items ?? Array.from({ length: limit })).map((p, i) => p ? (
-        <Link key={(p as Product).packId} href="/shop" className="group overflow-hidden rounded-xl border border-[#8f6fd1]/15 bg-white shadow-sm transition hover:shadow-md">
+        <Link key={(p as Product).packId} href={`/shop/${(p as Product).packId}`} className="group overflow-hidden rounded-xl border border-[#8f6fd1]/15 bg-white shadow-sm transition hover:shadow-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={(p as Product).previewImage} alt={`Preview of ${(p as Product).packName}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
           <div className="p-4">

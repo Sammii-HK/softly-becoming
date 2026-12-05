@@ -11,6 +11,7 @@ interface ProductPack {
   generatedAt: string;
   totalImages: number;
   unit?: string;
+  images?: string[];
   description: string;
   previewImage: string;
   format: string;
@@ -90,7 +91,7 @@ export default function DynamicShopPage() {
             Prompts, journals <span className="text-purple-400">and cards</span>
           </h1>
           <p className="text-xl opacity-80 mb-4">
-            Printable journals, affirmation cards, prompt packs, digital journals for your tablet, wallpapers and quote graphics, for gentle beginnings
+            Printable journals, affirmation cards, prompt packs, digital journals for your tablet, wallpapers and stickers, for gentle beginnings
           </p>
           <p className="text-lg opacity-60">
             Instant download. Personal use licence included.
