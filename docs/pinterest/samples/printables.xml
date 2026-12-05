@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Softly Becoming: printables and digital journals</title>
+    <link>https://www.softlybecoming.uk/shop</link>
+    <description>Printable prompt packs, affirmation cards, trackers and digital journals from the Softly Becoming shop.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Fri, 11 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.softlybecoming.uk/pinterest/printables.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Gentle Daily Reflection Pad</title>
+      <link>https://www.softlybecoming.uk/shop/sb-daily-reflection-pad?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=printables&amp;utm_content=printables-daily-reflection-pad-0</link>
+      <guid isPermaLink="false">softly-printables-daily-reflection-pad-0</guid>
+      <description>A calm one page daily reflection with a morning, an evening and a gratitude section. A digital download from the Softly Becoming shop, for personal use.</description>
+      <pubDate>Fri, 11 Dec 2026 15:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/printables-daily-reflection-pad-0.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/printables-daily-reflection-pad-0.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>30 Day Small Wins Tracker</title>
+      <link>https://www.softlybecoming.uk/shop/sb-tracker-30-day?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=printables&amp;utm_content=printables-tracker-30-day-0</link>
+      <guid isPermaLink="false">softly-printables-tracker-30-day-0</guid>
+      <description>One page to track your mood, your energy and one small win a day for 30 days. A digital download from the Softly Becoming shop, for personal use.</description>
+      <pubDate>Thu, 10 Dec 2026 15:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/printables-tracker-30-day-0.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/printables-tracker-30-day-0.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>Letting Go Prompt Pack</title>
+      <link>https://www.softlybecoming.uk/shop/sb-letting-go-prompts?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=printables&amp;utm_content=printables-letting-go-prompts-0</link>
+      <guid isPermaLink="false">softly-printables-letting-go-prompts-0</guid>
+      <description>24 journalling prompts for setting down what you have been carrying. A digital download from the Softly Becoming shop, for personal use.</description>
+      <pubDate>Wed, 09 Dec 2026 15:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/printables-letting-go-prompts-0.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/printables-letting-go-prompts-0.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>

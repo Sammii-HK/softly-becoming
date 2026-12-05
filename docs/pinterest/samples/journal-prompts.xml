@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Softly Becoming: journalling prompts</title>
+    <link>https://www.softlybecoming.uk/shop</link>
+    <description>Journalling prompts and reflection questions from Softly Becoming.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Sat, 12 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <atom:link href="https://www.softlybecoming.uk/pinterest/journal-prompts.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>What small rebellion did I stage today?</title>
+      <link>https://www.softlybecoming.uk/shop?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=journal-prompts&amp;utm_content=journal-prompts-range-question-04</link>
+      <guid isPermaLink="false">softly-journal-prompts-range-question-04</guid>
+      <description>What small rebellion did I stage today? A reflection question to journal on. From Softly Becoming.</description>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-question-04.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-question-04.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>List the times this week you did not apologise for your choices.</title>
+      <link>https://www.softlybecoming.uk/shop/sb-self-trust-prompts?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=journal-prompts&amp;utm_content=journal-prompts-range-prompt-self_trust-01</link>
+      <guid isPermaLink="false">softly-journal-prompts-range-prompt-self_trust-01</guid>
+      <description>List the times this week you did not apologise for your choices. A journalling prompt from the Self Trust Prompt Pack: printable prompts for reflection, from Softly Becoming.</description>
+      <pubDate>Fri, 11 Dec 2026 11:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-prompt-self_trust-01.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-prompt-self_trust-01.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+    <item>
+      <title>What would I do tomorrow if I was not scared?</title>
+      <link>https://www.softlybecoming.uk/shop?utm_source=pinterest&amp;utm_medium=rss&amp;utm_campaign=journal-prompts&amp;utm_content=journal-prompts-range-question-03</link>
+      <guid isPermaLink="false">softly-journal-prompts-range-question-03</guid>
+      <description>What would I do tomorrow if I was not scared? A reflection question to journal on. From Softly Becoming.</description>
+      <pubDate>Thu, 10 Dec 2026 11:00:00 GMT</pubDate>
+      <enclosure url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-question-03.png" type="image/png" length="0" />
+      <media:content url="https://www.softlybecoming.uk/pinterest/pin/journal-prompts-range-question-03.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>

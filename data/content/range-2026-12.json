@@ -1,0 +1,974 @@
+[
+ {
+  "id": "range-affirmation-01",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to rest on a Tuesday afternoon."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-02",
+  "format": "affirmation",
+  "lines": [
+   "I let today be a day of mostly nothing."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-03",
+  "format": "affirmation",
+  "lines": [
+   "I let today ask nothing of me."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-04",
+  "format": "affirmation",
+  "lines": [
+   "I let my shoulders drop and notice what changes."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-05",
+  "format": "affirmation",
+  "lines": [
+   "I can pause without it meaning I have failed."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-06",
+  "format": "affirmation",
+  "lines": [
+   "I am learning to sit still without fixing anything."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-07",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to be tired without explanation."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-08",
+  "format": "affirmation",
+  "lines": [
+   "I can let today end early if I need it to."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-09",
+  "format": "affirmation",
+  "lines": [
+   "I rest without waiting for permission from someone else."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-10",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to begin without being ready."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-11",
+  "format": "affirmation",
+  "lines": [
+   "I do not need to explain my restart."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-12",
+  "format": "affirmation",
+  "lines": [
+   "I am learning to start from where I am."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-13",
+  "format": "affirmation",
+  "lines": [
+   "I let the beginning feel uncertain."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-14",
+  "format": "affirmation",
+  "lines": [
+   "I let yesterday be a teacher, not a prison."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-15",
+  "format": "affirmation",
+  "lines": [
+   "I can start again even if I failed before."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-16",
+  "format": "affirmation",
+  "lines": [
+   "I start over with what I know now."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-17",
+  "format": "affirmation",
+  "lines": [
+   "I do not need anyone's approval to begin."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-affirmation-18",
+  "format": "affirmation",
+  "lines": [
+   "I can start on a day that feels ordinary."
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-01",
+  "format": "prompt",
+  "lines": [
+   "Write a letter to what you are leaving behind."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-02",
+  "format": "prompt",
+  "lines": [
+   "List what you built this week, however imperfect."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-03",
+  "format": "prompt",
+  "lines": [
+   "List the small habits that are holding you together right now."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-04",
+  "format": "prompt",
+  "lines": [
+   "Write a note to yourself from six months into this rebuild."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-05",
+  "format": "prompt",
+  "lines": [
+   "Describe the first day you felt capable of trying again."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-06",
+  "format": "prompt",
+  "lines": [
+   "Write down what you have learned by having to start over."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-07",
+  "format": "prompt",
+  "lines": [
+   "Name one thing you do differently now than you did before."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-08",
+  "format": "prompt",
+  "lines": [
+   "Write about a time you surprised yourself with what you could rebuild."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-09",
+  "format": "prompt",
+  "lines": [
+   "Write about the moment you decided to build something new instead."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-10",
+  "format": "prompt",
+  "lines": [
+   "Write down the rituals you have created to mark this new beginning."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-11",
+  "format": "prompt",
+  "lines": [
+   "Write about how you are different from the person who needed rebuilding."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-12",
+  "format": "prompt",
+  "lines": [
+   "Describe the texture of a day when rebuilding felt possible."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-13",
+  "format": "prompt",
+  "lines": [
+   "List the people who have helped you rebuild, even in small ways."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-14",
+  "format": "prompt",
+  "lines": [
+   "Write down your version of what this rebuild actually means."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-15",
+  "format": "prompt",
+  "lines": [
+   "Name one strength that showed up only after things fell apart."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-16",
+  "format": "prompt",
+  "lines": [
+   "Write about a mistake that taught you something useful for rebuilding."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-17",
+  "format": "prompt",
+  "lines": [
+   "Describe what it looks like when you are ready to try again."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-18",
+  "format": "prompt",
+  "lines": [
+   "Write the words that steady you when rebuilding feels impossible."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-19",
+  "format": "prompt",
+  "lines": [
+   "Name what you are no longer willing to put back together."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-20",
+  "format": "prompt",
+  "lines": [
+   "Write about the first thing you built after everything came down."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-21",
+  "format": "prompt",
+  "lines": [
+   "Describe a conversation that made you believe you could rebuild."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-22",
+  "format": "prompt",
+  "lines": [
+   "List the things you now know about yourself from this experience."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-23",
+  "format": "prompt",
+  "lines": [
+   "Write down what you would tell someone else who is rebuilding."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-rebuilding-24",
+  "format": "prompt",
+  "lines": [
+   "Name the part of you that never actually broke."
+  ],
+  "theme": "rebuilding",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-01",
+  "format": "prompt",
+  "lines": [
+   "List the times this week you did not apologise for your choices."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-02",
+  "format": "prompt",
+  "lines": [
+   "Write about a moment this week when you knew your own mind."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-03",
+  "format": "prompt",
+  "lines": [
+   "Describe an ordinary morning when you did exactly what you wanted to do."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-04",
+  "format": "prompt",
+  "lines": [
+   "List the moments this week when you did not shrink yourself."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-05",
+  "format": "prompt",
+  "lines": [
+   "List three choices this week that were entirely yours."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-06",
+  "format": "prompt",
+  "lines": [
+   "Write down three reasons to believe in yourself today."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-07",
+  "format": "prompt",
+  "lines": [
+   "Describe a decision you made alone that turned out well."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-08",
+  "format": "prompt",
+  "lines": [
+   "Write about what your instincts sound like in your body."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-09",
+  "format": "prompt",
+  "lines": [
+   "Name something you believe that you have never spoken aloud."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-10",
+  "format": "prompt",
+  "lines": [
+   "Describe a time you were proved right, even when you doubted yourself."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-11",
+  "format": "prompt",
+  "lines": [
+   "List three things you do without asking permission first."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-12",
+  "format": "prompt",
+  "lines": [
+   "Write about a mistake that showed you were capable of learning."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-13",
+  "format": "prompt",
+  "lines": [
+   "Describe an ordinary decision you make well, repeatedly."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-14",
+  "format": "prompt",
+  "lines": [
+   "Write about what it costs you to override your own knowing."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-15",
+  "format": "prompt",
+  "lines": [
+   "Name a small choice that belonged entirely to you."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-16",
+  "format": "prompt",
+  "lines": [
+   "List three things you have survived that you thought might break you."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-17",
+  "format": "prompt",
+  "lines": [
+   "Name one place where you do not apologise for taking up space."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-18",
+  "format": "prompt",
+  "lines": [
+   "Describe a conversation where you said what you actually meant."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-19",
+  "format": "prompt",
+  "lines": [
+   "Write down the moment this week when you knew what you needed to do."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-20",
+  "format": "prompt",
+  "lines": [
+   "Describe the difference between doubt and fear in your own body."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-21",
+  "format": "prompt",
+  "lines": [
+   "Name one thing that is easier when you stop waiting for permission."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-22",
+  "format": "prompt",
+  "lines": [
+   "Write down what your instincts have got right this year."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-23",
+  "format": "prompt",
+  "lines": [
+   "Describe what happens when you stop apologising for being yourself."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-self_trust-24",
+  "format": "prompt",
+  "lines": [
+   "Name one thing about yourself that you can trust completely."
+  ],
+  "theme": "self_trust",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-01",
+  "format": "prompt",
+  "lines": [
+   "Write a letter to the future, letting go of how it should look."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-02",
+  "format": "prompt",
+  "lines": [
+   "Write about something you held onto for years and finally released."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-03",
+  "format": "prompt",
+  "lines": [
+   "Describe the weight of a decision you stopped trying to control."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-04",
+  "format": "prompt",
+  "lines": [
+   "Write about a fear that lost its grip on you."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-05",
+  "format": "prompt",
+  "lines": [
+   "Name one belief you outgrew this year."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-06",
+  "format": "prompt",
+  "lines": [
+   "Describe the moment you realised you could not fix someone else."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-07",
+  "format": "prompt",
+  "lines": [
+   "Tell the story of a painful thing that led somewhere good."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-08",
+  "format": "prompt",
+  "lines": [
+   "Name the expectation you are most ready to release."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-09",
+  "format": "prompt",
+  "lines": [
+   "Write about a version of yourself you are ready to leave behind."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-10",
+  "format": "prompt",
+  "lines": [
+   "List the things you have already grieved that you are still holding."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-11",
+  "format": "prompt",
+  "lines": [
+   "Name one mistake you have finally forgiven yourself for."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-12",
+  "format": "prompt",
+  "lines": [
+   "Tell the story of a time you stopped fighting and found peace."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-13",
+  "format": "prompt",
+  "lines": [
+   "Name the person whose approval you are ready to stop seeking."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-14",
+  "format": "prompt",
+  "lines": [
+   "Write down what you kept that you no longer need."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-15",
+  "format": "prompt",
+  "lines": [
+   "Describe the relief of admitting you do not have all the answers."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-16",
+  "format": "prompt",
+  "lines": [
+   "List three things that happened that you could not control or prevent."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-17",
+  "format": "prompt",
+  "lines": [
+   "Write about the person you are when you stop performing for others."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-18",
+  "format": "prompt",
+  "lines": [
+   "Write down the things you would do if no one was watching."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-19",
+  "format": "prompt",
+  "lines": [
+   "Name the lie you told yourself that you have stopped believing."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-20",
+  "format": "prompt",
+  "lines": [
+   "Name one standard you are ready to lower without feeling less than."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-21",
+  "format": "prompt",
+  "lines": [
+   "Write about the moment you realised perfection was never the point."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-22",
+  "format": "prompt",
+  "lines": [
+   "Name the version of success you are finally ready to redefine."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-23",
+  "format": "prompt",
+  "lines": [
+   "Describe the relief of admitting something is too heavy for one person."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-prompt-letting_go-24",
+  "format": "prompt",
+  "lines": [
+   "List the things you apologised for that were not actually your fault."
+  ],
+  "theme": "letting_go",
+  "source": "model"
+ },
+ {
+  "id": "range-question-01",
+  "format": "question",
+  "lines": [
+   "What one thing made sense today even if nothing else did?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-02",
+  "format": "question",
+  "lines": [
+   "What is one honest thing about today?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-03",
+  "format": "question",
+  "lines": [
+   "What would I do tomorrow if I was not scared?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-04",
+  "format": "question",
+  "lines": [
+   "What small rebellion did I stage today?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-05",
+  "format": "question",
+  "lines": [
+   "How have I surprised myself this week?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-06",
+  "format": "question",
+  "lines": [
+   "How have I been brave this week even in small ways?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-07",
+  "format": "question",
+  "lines": [
+   "What is worth celebrating about today no matter how small?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-08",
+  "format": "question",
+  "lines": [
+   "What story did I tell myself today that is not helping?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-09",
+  "format": "question",
+  "lines": [
+   "What do I know that I will not say?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-10",
+  "format": "question",
+  "lines": [
+   "What am I afraid to admit even to myself?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-11",
+  "format": "question",
+  "lines": [
+   "What word or phrase keeps circling back to me?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-12",
+  "format": "question",
+  "lines": [
+   "When was I kinder than I needed to be, and why?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-13",
+  "format": "question",
+  "lines": [
+   "When did someone see me more clearly than I see myself?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-14",
+  "format": "question",
+  "lines": [
+   "When do I feel most honest with another person?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-15",
+  "format": "question",
+  "lines": [
+   "What piece of advice have I given that I need to follow?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-16",
+  "format": "question",
+  "lines": [
+   "What would happen if I asked for help instead of hiding?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-17",
+  "format": "question",
+  "lines": [
+   "Where in my body do I carry things that are not mine?"
+  ],
+  "theme": "range",
+  "source": "model"
+ },
+ {
+  "id": "range-question-18",
+  "format": "question",
+  "lines": [
+   "What does my body need that I keep ignoring?"
+  ],
+  "theme": "range",
+  "source": "model"
+ }
+]
