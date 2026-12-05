@@ -1,9 +1,14 @@
 import { MetadataRoute } from 'next'
+import { getProducts } from '@/lib/store/products'
  
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getProducts().catch(() => []);
   const baseUrl = 'https://softlybecoming.uk'
   
   return [
+    ...products.map((p) => ({ url: `https://softlybecoming.uk/shop/${p.packId}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 })),
     {
       url: baseUrl,
       lastModified: new Date(),
