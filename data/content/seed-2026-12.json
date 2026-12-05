@@ -1,0 +1,490 @@
+[
+ {
+  "id": "seed-quote-01",
+  "format": "quote",
+  "lines": [
+   "Some days, getting dressed is the whole victory."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-02",
+  "format": "quote",
+  "lines": [
+   "You can miss who you were and still refuse to go back."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-03",
+  "format": "quote",
+  "lines": [
+   "Healing is mostly small, ordinary Tuesdays."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-04",
+  "format": "quote",
+  "lines": [
+   "You do not owe anyone an explanation for your quiet."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-05",
+  "format": "quote",
+  "lines": [
+   "The door you closed gently is still closed. That is allowed."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-06",
+  "format": "quote",
+  "lines": [
+   "Peace can feel boring at first. Stay a while."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-07",
+  "format": "quote",
+  "lines": [
+   "Not every ending needs a lesson. Some just need a rest."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-08",
+  "format": "quote",
+  "lines": [
+   "You are allowed to outgrow the version of you that survived."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-09",
+  "format": "quote",
+  "lines": [
+   "Start again quietly. Nobody needs the announcement."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-10",
+  "format": "quote",
+  "lines": [
+   "The kindest thing you did today might be invisible. Count it anyway."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-11",
+  "format": "quote",
+  "lines": [
+   "What you needed then is not what you need now. Ask again."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-12",
+  "format": "quote",
+  "lines": [
+   "Let the day be ordinary. Ordinary is where you recover."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-13",
+  "format": "quote",
+  "lines": [
+   "Be as patient with yourself as you are with a slow kettle."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-14",
+  "format": "quote",
+  "lines": [
+   "Some of me is still tender. I am letting it be."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-15",
+  "format": "quote",
+  "lines": [
+   "You can leave the washing up and still be someone who cares."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-16",
+  "format": "quote",
+  "lines": [
+   "A softer life is built one unhurried morning at a time."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-17",
+  "format": "quote",
+  "lines": [
+   "Rest is not what you do when everything is finished. It is how things get finished."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-quote-18",
+  "format": "quote",
+  "lines": [
+   "You do not have to be fixed to be worth sitting beside."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-01",
+  "format": "affirmation",
+  "lines": [
+   "I can begin again without announcing it."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-02",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to take up space at my own pace."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-03",
+  "format": "affirmation",
+  "lines": [
+   "I let rest come first, before everything is done."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-04",
+  "format": "affirmation",
+  "lines": [
+   "I can change my mind and still be someone worth trusting."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-05",
+  "format": "affirmation",
+  "lines": [
+   "I am learning what a calm day feels like in my body."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-06",
+  "format": "affirmation",
+  "lines": [
+   "I keep small promises to myself."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-07",
+  "format": "affirmation",
+  "lines": [
+   "I let today be ordinary."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-08",
+  "format": "affirmation",
+  "lines": [
+   "I can miss what was and still choose what is next."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-09",
+  "format": "affirmation",
+  "lines": [
+   "I speak to myself the way I would speak to someone I love."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-10",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to be quiet without explaining it."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-11",
+  "format": "affirmation",
+  "lines": [
+   "I can say no and stay kind."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-12",
+  "format": "affirmation",
+  "lines": [
+   "I am allowed to want more than I have settled for."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-13",
+  "format": "affirmation",
+  "lines": [
+   "I come back to myself as often as I need to."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-affirmation-14",
+  "format": "affirmation",
+  "lines": [
+   "I have room in this day."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-01",
+  "format": "prompt",
+  "lines": [
+   "Write about a small thing that went quietly well this week."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-02",
+  "format": "prompt",
+  "lines": [
+   "Describe the room where you feel most like yourself."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-03",
+  "format": "prompt",
+  "lines": [
+   "List three things you are carrying that are not yours to carry."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-04",
+  "format": "prompt",
+  "lines": [
+   "Write a note to the person you were a year ago."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-05",
+  "format": "prompt",
+  "lines": [
+   "Describe an ordinary morning you would like more of."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-06",
+  "format": "prompt",
+  "lines": [
+   "Write down what you would say if you did not have to be polite."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-07",
+  "format": "prompt",
+  "lines": [
+   "Name one thing you are ready to stop apologising for."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-08",
+  "format": "prompt",
+  "lines": [
+   "Write about a time you were braver than you felt."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-09",
+  "format": "prompt",
+  "lines": [
+   "Describe what rest looks like for you, in detail."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-10",
+  "format": "prompt",
+  "lines": [
+   "Write the first line of your next chapter, then stop."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-11",
+  "format": "prompt",
+  "lines": [
+   "Choose one object near you and write about why you keep it."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-prompt-12",
+  "format": "prompt",
+  "lines": [
+   "Describe a place you feel safe, using all five senses."
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-01",
+  "format": "question",
+  "lines": [
+   "What did I need today that I did not ask for?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-02",
+  "format": "question",
+  "lines": [
+   "What am I pretending not to know?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-03",
+  "format": "question",
+  "lines": [
+   "Who feels easy to be around, and why?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-04",
+  "format": "question",
+  "lines": [
+   "What would I do this week if nobody were watching?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-05",
+  "format": "question",
+  "lines": [
+   "What am I tired of explaining?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-06",
+  "format": "question",
+  "lines": [
+   "Where in my day do I feel most like myself?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-07",
+  "format": "question",
+  "lines": [
+   "What is one thing I can set down tonight?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-08",
+  "format": "question",
+  "lines": [
+   "What did I do today that my younger self would be proud of?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-09",
+  "format": "question",
+  "lines": [
+   "What would make tomorrow feel lighter?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-10",
+  "format": "question",
+  "lines": [
+   "Which part of me needs gentleness right now?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-11",
+  "format": "question",
+  "lines": [
+   "What is working, even if it is small?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-question-12",
+  "format": "question",
+  "lines": [
+   "What am I ready to forgive, even if nobody ever asks?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-checkin-01",
+  "format": "checkin",
+  "lines": [
+   "What does today need from you, and what does it not?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-checkin-02",
+  "format": "checkin",
+  "lines": [
+   "What is one word for how you are arriving today?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-checkin-03",
+  "format": "checkin",
+  "lines": [
+   "What is the softest thing you can do next?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-checkin-04",
+  "format": "checkin",
+  "lines": [
+   "What are you carrying into this morning?"
+  ],
+  "source": "hand"
+ },
+ {
+  "id": "seed-checkin-05",
+  "format": "checkin",
+  "lines": [
+   "How is your body asking to be looked after today?"
+  ],
+  "source": "hand"
+ }
+]
