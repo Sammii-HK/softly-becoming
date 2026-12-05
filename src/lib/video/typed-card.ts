@@ -56,6 +56,16 @@ export function fitSize(s: string, maxWidth = 860): { size: number; lines: strin
   return { size: 56, lines: wrapLines(s, maxWidth, 56) };
 }
 
+/**
+ * Opening frames: the finished card for a moment, then it fades out and the typing starts. Instagram builds a reel's grid
+ * thumbnail from the FIRST frame, and a card that starts blank shows as a blank square on the profile (Sammii, 5 Dec 2026:
+ * "right now its just blank on my grid"). Frame 0 is therefore the whole line, fully visible. The peek is also a hook: the
+ * viewer can read the line at once, and the typing then repeats it for emphasis.
+ */
+export function introAlphas(poster = 10, fade = 7, blank = 3): number[] {
+  return [...Array(poster).fill(1), ...Array.from({ length: fade }, (_, i) => +(1 - (i + 1) / (fade + 1)).toFixed(3)), ...Array(blank).fill(0)];
+}
+
 export interface Plan { typedAt: number[]; totalFrames: number }
 
 /** How many characters are visible at each frame: a very short lead-in (the first second decides whether people stay), steady typing with small pauses at punctuation, then a hold. */
@@ -107,7 +117,7 @@ function backdrop(kind: Backdrop, theme: Theme): unknown[] {
   return [];
 }
 
-function element(lines: string[], size: number, visible: number, cursorOn: boolean, theme: Theme, style: CardStyle = DEFAULT_STYLE) {
+function element(lines: string[], size: number, visible: number, cursorOn: boolean, theme: Theme, style: CardStyle = DEFAULT_STYLE, textOpacity = 1) {
   let left = visible;
   const shown: string[] = [];
   for (const l of lines) {
@@ -125,7 +135,7 @@ function element(lines: string[], size: number, visible: number, cursorOn: boole
       props: {
         style: { display: "flex", alignItems: "center", height: size * 1.35, paddingLeft: pad },
         children: [
-          { type: "span", props: { style: { whiteSpace: "pre", fontSize: size, color: theme.ink }, children: s || " " } },
+          { type: "span", props: { style: { whiteSpace: "pre", fontSize: size, color: theme.ink, opacity: textOpacity }, children: s || " " } },
           i === lastIdx && cursorOn && visible > 0
             ? { type: "div", props: { style: { width: 5, height: size * 0.85, marginLeft: 8, background: theme.accent } } }
             : null,
@@ -165,13 +175,20 @@ export async function renderTypedCard(item: Item, outFile: string, themeName = "
   const body = text(item);
   const { size, lines } = fitSize(body);
   const flat = lines.join(" ");
-  const p = plan(flat.length, flat, { cps: style.cps ?? 15, leadS: 0.25, holdS: 2.8 });
+  const p = plan(flat.length, flat, { cps: style.cps ?? 15, leadS: 0, holdS: 2.8 });
   mkdirSync(dirname(outFile), { recursive: true });
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", outFile], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise<void>((res, rej) => { ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`)))); });
   // Cover image for Reels and TikTok: the finished card, so the grid and the preview show the words, not a blank frame.
   writeFileSync(outFile.replace(/\.mp4$/, "-cover.png"), await png(element(lines, size, flat.length, false, theme, style)));
   const cache = new Map<string, Buffer>();
+  const intro = introAlphas();
+  for (const a of intro) {
+    const key = `intro:${a}`;
+    let buf = cache.get(key);
+    if (!buf) { buf = await png(element(lines, size, flat.length, false, theme, style, a)); cache.set(key, buf); }
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+  }
   for (let f = 0; f < p.totalFrames; f++) {
     const visible = p.typedAt[f];
     const typing = visible < flat.length;
@@ -183,5 +200,5 @@ export async function renderTypedCard(item: Item, outFile: string, themeName = "
   }
   ff.stdin.end();
   await done;
-  return { frames: p.totalFrames, seconds: p.totalFrames / FPS };
+  return { frames: p.totalFrames + intro.length, seconds: (p.totalFrames + intro.length) / FPS };
 }

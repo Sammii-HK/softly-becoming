@@ -80,3 +80,13 @@ test("a banked line comes back when the window has moved on", () => {
   assert.equal(planWeek([held], ["Some days, getting dressed is the whole victory."], [], 1, 0).length, 0);   // still too close
   assert.equal(planWeek([held], [], ["Some days, getting dressed is the whole victory."], 1, 0).length, 1);  // older than the window: fine
 });
+
+import { introAlphas } from "../src/lib/video/typed-card";
+test("frame 0 is the finished card (it becomes the Instagram grid thumbnail), then it fades to blank before typing", () => {
+  const a = introAlphas();
+  assert.equal(a[0], 1, "first frame fully visible");
+  for (let i = 1; i < a.length; i++) assert.ok(a[i] <= a[i - 1], "never gets brighter again");
+  assert.equal(a.at(-1), 0, "ends blank so the typing starts clean");
+  assert.ok(a.length <= 24, "under a second");
+  assert.ok(a.filter((x) => x === 1).length >= 6, "held long enough to read at a glance");
+});
