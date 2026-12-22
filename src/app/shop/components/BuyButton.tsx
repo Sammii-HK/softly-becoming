@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 /** One checkout button for the shop card and the product page. Personal use licence only. */
-export default function BuyButton({ packId, packName, priceId, label = 'get it now', className = '' }: { packId: string; packName: string; priceId: string; label?: string; className?: string }) {
+export default function BuyButton({ packId, priceId, label = 'get it now', className = '' }: { packId: string; priceId: string; label?: string; className?: string }) {
   const [loading, setLoading] = useState(false);
   const buy = async () => {
     setLoading(true);
@@ -11,7 +11,7 @@ export default function BuyButton({ packId, packName, priceId, label = 'get it n
       const response = await fetch('/api/checkout/product-tier', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: packId, priceId, productName: `${packName} (personal licence)`, tier: 'personal' }),
+        body: JSON.stringify({ productId: packId }),
       });
       const data = await response.json();
       if (data.url) window.location.href = data.url;

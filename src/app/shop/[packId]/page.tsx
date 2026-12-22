@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="mt-5 text-3xl font-light text-[#3d2f5c]">{product.prices.personal.formatted}</div>
             <p className="mt-5 leading-relaxed">{product.description}</p>
             <div className="mt-6">
-              <BuyButton packId={product.packId} packName={product.packName} priceId={product.prices.personal.priceId} />
+              <BuyButton packId={product.packId} priceId={product.prices.personal.priceId} />
               <p className="mt-3 text-center text-xs text-[#3A3A3A]/60">Instant download. Personal use licence included.</p>
             </div>
             {listing && <List title="What is included" items={listing.includes.map(forStore)} />}

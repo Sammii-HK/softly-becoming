@@ -43,14 +43,14 @@ export default function TermsPage() {
             <h2 className="text-2xl font-serif mb-4">Refund Policy</h2>
             <p>
               30-day money-back guarantee on all digital products. 
-              Contact us at <a href="mailto:hello@softrebuild.com" className="text-purple-400 hover:underline">hello@softrebuild.com</a> for refunds.
+              Contact us at <a href="mailto:hello@softlybecoming.uk" className="text-purple-400 hover:underline">hello@softlybecoming.uk</a> for refunds.
             </p>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-serif mb-4">Contact</h2>
             <p>
-              Questions about these terms: <a href="mailto:hello@softrebuild.com" className="text-purple-400 hover:underline">hello@softrebuild.com</a>
+              Questions about these terms: <a href="mailto:hello@softlybecoming.uk" className="text-purple-400 hover:underline">hello@softlybecoming.uk</a>
             </p>
           </section>
         </div>

@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="text-2xl font-light">{price.formatted}</div>
           <Link href={href} className="text-sm text-[#6b4fb0] hover:underline">see inside</Link>
         </div>
-        <BuyButton packId={product.packId} packName={product.packName} priceId={price.priceId} />
+        <BuyButton packId={product.packId} priceId={price.priceId} />
         <div className="text-xs text-gray-500 mt-3 text-center">instant download. personal use licence included.</div>
       </div>
     </div>

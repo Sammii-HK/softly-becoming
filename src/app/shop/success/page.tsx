@@ -1,100 +1,58 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Stripe from 'stripe';
+import { downloadPath, paidOrder, type PaidOrder } from '@/lib/fulfilment/order';
+import { sendOrderEmail } from '@/lib/fulfilment/sendEmail';
 
-import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+export const dynamic = 'force-dynamic';
+export const metadata: Metadata = { title: 'Your download', robots: { index: false, follow: false } };
 
-function SuccessContent() {
-  const searchParams = useSearchParams();
-  const sessionId = searchParams.get('session_id');
-  const productId = searchParams.get('product');
-
-  return (
-    <main className="min-h-screen bg-[#FAF9F7] text-[#3A3A3A]">
-      <div className="max-w-2xl mx-auto px-6 py-20 text-center">
-        <div className="mb-8">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h1 className="text-4xl font-serif mb-4">Thank You! 🌸</h1>
-          <p className="text-xl opacity-80 mb-6">
-            Your digital quote collection is on its way!
-          </p>
-        </div>
-
-        <div className="bg-white rounded-lg border border-gray-100 p-8 mb-8">
-          <h2 className="text-2xl font-serif mb-4">What happens next?</h2>
-          <div className="space-y-4 text-left">
-            <div className="flex items-start gap-3">
-              <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-medium mt-0.5">1</span>
-              <div>
-                <p className="font-medium">Check your email</p>
-                <p className="text-gray-600 text-sm">Your download link will arrive within 5 minutes</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-medium mt-0.5">2</span>
-              <div>
-                <p className="font-medium">Download your files</p>
-                <p className="text-gray-600 text-sm">All images organized by color and format</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-medium mt-0.5">3</span>
-              <div>
-                <p className="font-medium">Start creating!</p>
-                <p className="text-gray-600 text-sm">Use immediately for your social media, website, or projects</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <p className="text-gray-600">
-            Need help? Email us at{' '}
-            <a href="mailto:hello@softrebuild.com" className="underline">
-              hello@softrebuild.com
-            </a>
-          </p>
-          
-          <div className="flex gap-4 justify-center">
-            <a 
-              href="/shop" 
-              className="border border-[#3A3A3A] px-6 py-3 rounded hover:bg-[#3A3A3A] hover:text-[#FAF9F7] transition-colors"
-            >
-              Browse More Products
-            </a>
-            <a 
-              href="/" 
-              className="bg-[#3A3A3A] text-[#FAF9F7] px-6 py-3 rounded hover:opacity-90 transition-opacity"
-            >
-              Back to Home
-            </a>
-          </div>
-        </div>
-
-        {sessionId && (
-          <div className="mt-8 text-xs text-gray-500">
-            Order ID: {sessionId}
-          </div>
-        )}
-      </div>
-    </main>
-  );
+async function readOrder(sessionId?: string): Promise<{ order: PaidOrder | null; emailed: boolean }> {
+  if (!sessionId?.startsWith('cs_') || !process.env.STRIPE_SECRET_KEY) return { order: null, emailed: false };
+  try {
+    const session = await new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2023-10-16' }).checkout.sessions.retrieve(sessionId);
+    const order = paidOrder(session as never);
+    if (!order) return { order: null, emailed: false };
+    // The webhook normally sends the email. This covers a webhook that never arrives; Resend sends one email per order within a day.
+    let emailed = true;
+    if (Date.now() / 1000 - session.created < 20 * 3600) {
+      emailed = await sendOrderEmail(order).then(() => true, (e) => { console.error('Order email failed:', e); return false; });
+    }
+    return { order, emailed };
+  } catch (e) {
+    console.error('Could not read the order:', e);
+    return { order: null, emailed: false };
+  }
 }
 
-export default function SuccessPage() {
+export default async function SuccessPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const { order, emailed } = await readOrder((await searchParams).session_id);
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-8 h-8 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin mx-auto mb-4"></div>
-          <p>Loading...</p>
-        </div>
-      </div>
-    }>
-      <SuccessContent />
-    </Suspense>
+    <main className="mx-auto max-w-2xl px-6 py-16 text-center text-[#3A3A3A]">
+      {order ? (
+        <>
+          <h1 className="mb-4 text-4xl font-serif">Thank you</h1>
+          <p className="mb-8 text-lg">{order.productName} is ready.</p>
+          <a href={downloadPath(order)} className="inline-block rounded-lg bg-gray-900 px-8 py-4 font-medium text-white hover:bg-gray-800">
+            Download your files
+          </a>
+          <p className="mt-8">
+            {emailed && order.email
+              ? `We have also emailed the link to ${order.email}, so you can download it again later.`
+              : 'Please download it now and keep this page: we could not send the email copy.'}
+          </p>
+          <p className="mt-2 text-sm opacity-70">You get a zip file. On a phone, tap it in your Files app to open it.</p>
+        </>
+      ) : (
+        <>
+          <h1 className="mb-4 text-3xl font-serif">We could not find that order</h1>
+          <p>If you have paid, write to us with your receipt and we will send your files.</p>
+        </>
+      )}
+      <p className="mt-10 text-sm">
+        Need help? <a href="mailto:hello@softlybecoming.uk" className="underline">hello@softlybecoming.uk</a>
+      </p>
+      <Link href="/shop" className="mt-4 inline-block text-sm underline">Back to the shop</Link>
+    </main>
   );
 }

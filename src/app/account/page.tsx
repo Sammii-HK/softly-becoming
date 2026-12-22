@@ -184,7 +184,7 @@ export default function AccountPage() {
               Questions about your subscription or digital products? We're here to help.
             </p>
             <a
-              href="mailto:hello@softrebuild.com"
+              href="mailto:hello@softlybecoming.uk"
               className="block w-full border border-gray-300 py-3 px-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
             >
               Contact Support
