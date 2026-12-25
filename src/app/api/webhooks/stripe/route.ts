@@ -1,11 +1,8 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { prisma } from "@/lib/database/client";
-// Removed getProductById - using simpler approach
-// Removed packageZip - using existing Vercel Blob system instead
 import { sendOrderEmail } from "@/lib/fulfilment/sendEmail";
-import { LicenseTier, Currency } from "@/lib/pricing/getPrices";
-import path from "path";
+import { paidOrder } from "@/lib/fulfilment/order";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", { apiVersion: "2023-10-16" });
 
@@ -63,9 +60,9 @@ export async function POST(req: Request) {
       }
       
       // Handle product order fulfillment (digital products)
-      if (s.metadata?.productId && s.metadata?.license && s.mode === "payment") {
-        await handleOrderFulfillment(s);
-      }
+      // A failed email throws, so this answers 500 and Stripe tries again.
+      const order = paidOrder(s as never);
+      if (order) await sendOrderEmail(order);
     }
 
     // Subscription created (new paid newsletter subscriber)
@@ -166,48 +163,5 @@ export async function POST(req: Request) {
       { error: 'Webhook processing failed' },
       { status: 500 }
     );
-  }
-}
-
-/**
- * Handle digital product fulfillment after successful payment
- */
-async function handleOrderFulfillment(session: Stripe.Checkout.Session) {
-  try {
-    const { productId, license } = session.metadata || {};
-    const customerEmail = session.customer_details?.email;
-    
-    // Basic validation
-    if (!productId || !license || !customerEmail) {
-      console.error("Missing required session data for fulfillment:", session.id);
-      return;
-    }
-
-    if (session.payment_status !== 'paid') {
-      console.error("Payment not completed:", session.payment_status, "for session:", session.id);
-      return;
-    }
-
-    // Generate secure download URL using your existing blob system
-    const downloadUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/api/download/blob/${productId}?session_id=${session.id}`;
-
-    // Send confirmation email
-    try {
-      await sendOrderEmail({
-        customerEmail,
-        orderId: session.id, // Use session ID as order ID
-        productTitle: productId,
-        licenseType: license as LicenseTier,
-        downloadUrl,
-        amount: (session.amount_total || 0) / 100,
-        currency: 'USD' // Simplified
-      });
-      console.log("✅ Digital product delivered:", productId, "to", customerEmail);
-    } catch (emailError) {
-      console.error("❌ Email delivery failed for session:", session.id, emailError);
-    }
-
-  } catch (error) {
-    console.error("❌ Product fulfillment error:", error);
   }
 }

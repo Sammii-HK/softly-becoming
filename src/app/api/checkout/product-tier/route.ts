@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { BASE_PACK_PRICES } from "@/lib/pricing/strategy";
+import { getProduct } from "@/lib/store/products";
+import { siteUrl } from "@/lib/fulfilment/order";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2023-10-16" });
 
 export async function POST(req: Request) {
   try {
-    const { productId, priceId, productName, tier = 'personal' } = await req.json();
-
-    if (!productId || !productName || !priceId) {
-      return NextResponse.json(
-        { error: "Missing required fields: productId, productName, priceId" },
-        { status: 400 }
-      );
+    const { productId } = await req.json();
+    // The price and name come from Stripe, never from the browser: otherwise anyone could pay for the cheapest pack and download the dearest.
+    const pack = typeof productId === "string" ? await getProduct(productId) : null;
+    if (!pack) {
+      return NextResponse.json({ error: "Unknown product" }, { status: 404 });
     }
+    const priceId = pack.prices.personal.priceId;
+    const productName = `${pack.packName} (personal licence)`;
+    const tier = "personal";
 
     // Create checkout session
     const session = await stripe.checkout.sessions.create({
@@ -25,8 +27,8 @@ export async function POST(req: Request) {
           quantity: 1,
         },
       ],
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/shop/success?session_id={CHECKOUT_SESSION_ID}&product=${productId}&tier=${tier}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/shop?cancelled=1`,
+      success_url: `${siteUrl()}/shop/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl()}/shop?cancelled=1`,
       metadata: {
         productId,
         productName,
@@ -34,21 +36,10 @@ export async function POST(req: Request) {
         type: "digital_product"
       },
       customer_creation: "always",
-      custom_fields: [
-        {
-          key: "delivery_email",
-          label: {
-            type: "custom",
-            custom: "Email for product delivery"
-          },
-          type: "text",
-          optional: false
-        }
-      ],
       invoice_creation: {
         enabled: true,
         invoice_data: {
-          description: `${productName} - ${tier.charAt(0).toUpperCase() + tier.slice(1)} License`,
+          description: productName,
           metadata: {
             productId,
             tier,
@@ -66,18 +57,5 @@ export async function POST(req: Request) {
       { error: "Failed to create checkout session" },
       { status: 500 }
     );
-  }
-}
-
-function getLicenseDescription(tier: string): string {
-  switch (tier) {
-    case 'personal':
-      return 'Personal use license - Perfect for personal social media and inspiration';
-    case 'commercial':
-      return 'Commercial license - Use for business, client work, and monetized content';
-    case 'extended':
-      return 'Extended license - Full commercial rights including merchandise and resale';
-    default:
-      return 'Digital quote collection with usage rights';
   }
 }

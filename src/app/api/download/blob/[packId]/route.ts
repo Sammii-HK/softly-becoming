@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { list } from '@vercel/blob';
 import Stripe from "stripe";
 import JSZip from 'jszip';
+import { paidOrder } from '@/lib/fulfilment/order';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2023-10-16" });
 
@@ -31,8 +32,8 @@ export async function GET(
       // Verify Stripe session
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       
-      if (session.metadata?.productId === packId && 
-          session.payment_status === "paid") {
+      const order = paidOrder(session as never);
+      if (order?.packId === packId) {
         isAuthorized = true;
         customerEmail = session.customer_details?.email || "";
         licenseType = session.metadata?.license || session.metadata?.tier || "personal";
@@ -67,7 +68,7 @@ export async function GET(
     }
 
     // Log download for analytics
-    console.log(`📦 Blob download: ${packId} (${licenseType}) by ${customerEmail}`);
+    console.log(`📦 Blob download: ${packId} (${licenseType})`);
 
     // Fetch the original ZIP and modify it with the correct license
     const response = await fetch(packBlob.url);
@@ -181,7 +182,7 @@ function createLicenseText(packId: string, licenseType: string, customerEmail: s
 
   return `${license.title}
 
-softly becoming digital image pack
+softly becoming digital download
 product: ${packId}
 purchased by: ${customerEmail}
 downloaded: ${new Date().toLocaleDateString('en-GB')}
@@ -195,8 +196,6 @@ what you cannot do:
 ${license.restrictions.join('\n')}
 
 ---
-
-${licenseType !== 'extended' ? 'this licence can be upgraded any time by paying the difference only.' : 'this extended licence provides maximum flexibility for commercial use.'}
 
 questions? reply to your purchase email.
 

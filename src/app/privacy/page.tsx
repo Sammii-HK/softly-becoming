@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-serif mb-4">Contact</h2>
             <p>
-              For privacy questions: <a href="mailto:hello@softrebuild.com" className="text-purple-400 hover:underline">hello@softrebuild.com</a>
+              For privacy questions: <a href="mailto:hello@softlybecoming.uk" className="text-purple-400 hover:underline">hello@softlybecoming.uk</a>
             </p>
           </section>
         </div>
